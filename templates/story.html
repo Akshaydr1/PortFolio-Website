@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+{% block page_id %}story{% endblock %}
+{% block namespace %}story{% endblock %}
+{% block body_class %}page-story{% endblock %}
+{% block title %}Story — {{ site.name }}{% endblock %}
+{% block description %}From the Pink City of Jaipur to the city of cinema, Mumbai — the journey behind Akshay Jargad's films.{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/story.css') }}">{% endblock %}
+
+{% block content %}
+<div class="story" data-story>
+  <!-- OPENING -->
+  <section class="story-open">
+    {% set portraits = [
+      ('portrait', 'Akshay Jargad wearing glasses'),
+      ('arcade', 'Akshay at an arcade'),
+      ('photo-booth', 'Akshay wearing headphones in a Photo Booth photo'),
+      ('whiteboard', 'Akshay sketching a workflow on a whiteboard')
+    ] %}
+    <div class="jharokha" data-portrait-slideshow>
+      <div class="jharokha__portrait">
+        {% for name, alt in portraits %}
+        <img class="jharokha__photo jharokha__photo--{{ name }}{% if loop.first %} is-current{% endif %}"
+             src="{{ media('images/story/' ~ name ~ '.webp') }}" alt="{{ alt }}"
+             decoding="async" fetchpriority="{{ 'high' if loop.first else 'low' }}"
+             {% if not loop.first %}aria-hidden="true"{% endif %}>
+        {% endfor %}
+      </div>
+      <button class="jharokha__control" type="button" data-portrait-toggle hidden>Pause photos</button>
+    </div>
+    <p class="story-open__eyebrow">The Line · <span lang="hi">जयपुर</span> → Mumbai</p>
+    <h1 class="story-open__title">Raised among palaces.<br>Made in the city of cinema.</h1>
+    <p class="story-open__byline">Akshay Jargad · AI filmmaker and director</p>
+    <p class="story-open__intro">I moved from Jaipur to Mumbai to study. At InVideo, I worked on ads and short films, from concept to final cut.</p>
+  </section>
+
+  <!-- THE JOURNEY -->
+  {% set station_photos = {
+    'jaipur': ('jaipur-fort', 'center 56%'),
+    'ruparel': ('ruparel-campus', 'center'),
+    'hundredx': ('100x-engineers-group', 'center 68%')
+  } %}
+  <section class="journey" data-journey aria-label="Akshay's journey, station by station">
+    <div class="journey__rail" aria-hidden="true">
+      <span class="journey__rail-line"></span>
+      <span class="journey__rail-fill" data-rail-fill></span>
+      <span class="journey__light"></span>
+    </div>
+
+    <ol class="journey__stops">
+      {% for st in timeline.stations %}
+      {% set photo = station_photos.get(st.id) %}
+      <li class="journey__stop" data-stop>
+        <span class="journey__node" aria-hidden="true"></span>
+
+        <details class="journey__station">
+          <summary class="journey__frame" data-station-print aria-label="{{ st.name }} station details">
+            <span class="journey__print-backing" aria-hidden="true"></span>
+            <span class="journey__print-mat" aria-hidden="true"></span>
+            <span class="journey__print">
+              {% if photo %}
+              {% set filename, position = photo %}
+              <img class="journey__print-photo" src="{{ media('images/story/' ~ filename ~ '.webp') }}"
+                   alt="" loading="lazy" decoding="async" style="object-position: {{ position }}">
+              {% elif st.id == "invideo" %}
+              <img class="journey__print-logo" src="{{ media('images/story/invideo-logo.png') }}"
+                   alt="" width="200" height="200" loading="lazy" decoding="async">
+              {% elif st.id == "devakinandan" %}
+              <img class="journey__print-photo" src="{{ media('stills/devakinandan/06.jpg') }}"
+                   alt="" loading="lazy">
+              {% endif %}
+              <span class="journey__print-type" aria-hidden="true">
+                <span class="journey__frame-index">{{ '%02d' % loop.index }}</span>
+                <span class="journey__frame-label">{{ st.name }}</span>
+              </span>
+            </span>
+            <span class="journey__print-toggle" aria-hidden="true">
+              <span class="journey__print-open">Details</span>
+              <span class="journey__print-close">Close</span>
+              <span class="journey__print-icon"></span>
+            </span>
+          </summary>
+          <div class="journey__station-details">
+            {% if st.id == "jaipur" %}
+            <h3>Jaipur’s colours</h3>
+            <p>Sandstone and terracotta carry the warmth of Jaipur into this portfolio, from the portrait frame to these first station prints.</p>
+            {% elif st.id == "ruparel" %}
+            <h3>College in Mumbai</h3>
+            <p>Akshay studied at DG Ruparel College of Arts, Science and Commerce in Mumbai.</p>
+            {% elif st.id == "hundredx" %}
+            <h3>From experiments to a workflow</h3>
+            <p>The applied AI projects covered diffusion models and agents. The filmmaking workflow now starts with a script and visual rules before moving to frames, motion and sound.</p>
+            <a class="journey__detail-link" href="{{ url_for('process') }}">See the filmmaking process</a>
+            {% elif st.id == "invideo" %}
+            <h3>InVideo internship</h3>
+            <p>Work during the internship included AI ads, product mockup videos and short films for YouTube and Instagram, from concept and prompting through final edit.</p>
+            {% elif st.id == "independent" %}
+            <h3>Independent film work</h3>
+            <p>The portfolio brings together theatrical commissions and independent films, with the creative decisions behind individual projects.</p>
+            <a class="journey__detail-link" href="{{ url_for('work') }}">Browse the films</a>
+            {% elif st.id == "devakinandan" %}
+            <h3>One character across different angles</h3>
+            <p>Krishna’s curl pattern, gold drape and blue skin had to hold across the back, side and front reveals to make the sequence feel continuous.</p>
+            <div class="journey__detail-stills">
+              <img src="{{ media('stills/devakinandan/05.jpg') }}" alt="Krishna from behind, with dark curls and a gold drape" loading="lazy">
+              <img src="{{ media('stills/devakinandan/08.jpg') }}" alt="Krishna in profile against storm clouds" loading="lazy">
+            </div>
+            <a class="journey__detail-link" href="{{ url_for('film', slug='devakinandan') }}">Watch the Devakinandan teaser</a>
+            {% endif %}
+          </div>
+        </details>
+
+        <div class="journey__card">
+          <p class="journey__when">{{ st.label }}</p>
+          <h2 class="journey__name">
+            {{ st.name }}{% if st.native %}<span class="journey__native" lang="hi">{{ st.native }}</span>{% endif %}
+          </h2>
+          <p class="journey__detail">{{ st.detail }}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  <!-- NOW -->
+  <section class="chapter chapter--now">
+    <p class="chapter__num">Last stop · for now</p>
+    <h2 class="chapter__title">A director of heritage and technology.</h2>
+    <p class="chapter__body">Open to brands, agencies and studios.</p>
+    <a class="btn btn--solid" href="{{ url_for('contact') }}">Start a project</a>
+  </section>
+</div>
+{% endblock %}

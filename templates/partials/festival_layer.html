@@ -1,0 +1,14 @@
+{# Festival layer. Active festival resolved server-side (?festival=<key> overrides).
+   Effects (kites, gulaal, diyas…) are added in Phase 7; Phase 1 shows the badge only. #}
+{% if active_festival and active_festival in festivals %}
+  {% set fest = festivals[active_festival] %}
+  <div class="festival" data-festival-layer aria-hidden="true"></div>
+  <div class="festival-badge" data-festival-badge role="status">
+    <span class="festival-badge__text">
+      Happy {{ fest.name }} from <span lang="hi">Jaipur</span> &amp; Mumbai
+      <span class="festival-badge__native" lang="mr">{{ fest.native }}</span>
+    </span>
+    <button class="festival-badge__close" type="button" data-festival-close
+            aria-label="Dismiss festival greeting">&times;</button>
+  </div>
+{% endif %}

@@ -1,0 +1,30 @@
+{
+  "name": "Akshay Jargad",
+  "role": "AI Filmmaker & Director",
+  "tagline": "Cinematic brand films and ads, made with generative AI.",
+  "headline": "Generative AI Filmmaker & Creative Director.",
+  "hero_sub": "I’m Akshay Jargad, a Mumbai-based director working with generative AI.",
+  "intro": "Akshay Jargad — AI filmmaker and director. Cinematic brand films and ads, made with generative AI.",
+  "email": "akshayrrdr1@gmail.com",
+  "location": "Based in Mumbai. Working worldwide.",
+  "origin": "Jaipur",
+  "origin_native": "जयपुर",
+  "present": "Mumbai",
+  "present_native": "मुंबई",
+  "social": [
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/akshay-jargad-74807833b/" }
+  ],
+  "nav": [
+    { "label": "Work", "endpoint": "work" },
+    { "label": "Story", "endpoint": "story" },
+    { "label": "Process", "endpoint": "process" },
+    { "label": "Contact", "endpoint": "contact" }
+  ],
+  "statement": "AI generates the canvas — the director tells the story",
+  "promise": "Let’s talk about your next film.",
+  "spec_note": "Self-initiated concept. Not commissioned by the brand.",
+  "meta": {
+    "description": "Akshay Jargad is an AI filmmaker and director making cinematic brand films and ads with generative AI — from the Pink City of Jaipur to the city of cinema, Mumbai.",
+    "og_image": "stills/devakinandan/06.jpg"
+  }
+}

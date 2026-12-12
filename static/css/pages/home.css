@@ -1,0 +1,215 @@
+/* ---- Home -------------------------------------------------------- */
+.page-home { overflow-x: clip; }
+
+/* Hero — split: dark text panel (left) + film still (right) */
+.hero {
+  position: relative;
+  display: grid;
+  /* Left gutter is capped (was 1fr) so it doesn't balloon into black space on
+     wide screens; the image side (last col, 1fr) absorbs the extra width. */
+  grid-template-columns: minmax(var(--gutter), 7rem) minmax(0, calc(var(--wrap) * .45))
+    minmax(0, calc(var(--wrap) * .55)) minmax(var(--gutter), 1fr);
+  min-height: min(48rem, 94svh);
+  padding-top: var(--nav-h);
+  background: var(--cinema-black);
+}
+.hero__content {
+  grid-column: 2; grid-row: 1;
+  display: grid; align-content: center; justify-items: start;
+  gap: clamp(1.25rem, 2.7vw, 2.5rem);
+  padding: 2.5rem clamp(1.5rem, 4vw, 4rem) 3rem 0;
+}
+.hero__media {
+  grid-column: 3 / -1; grid-row: 1; position: relative; margin: 0;
+  background: #181613; overflow: hidden;
+}
+.hero__poster { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; object-position: 56% center; }
+.hero__corner { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: baseline; color: var(--bone-dim); font-size: .875rem; letter-spacing: .1em; text-transform: uppercase; }
+.hero__corner-native { color: var(--rajput-gold); font-family: var(--font-native); letter-spacing: 0; }
+.hero__title { font-size: clamp(2.25rem, 4.55vw, 4.5rem); font-weight: 600; line-height: 1.04; max-width: 15ch; text-wrap: pretty; }
+.hero__sub { color: var(--bone-dim); font-size: clamp(1rem, 1.5vw, 1.2rem); line-height: 1.5; max-width: 42ch; text-wrap: pretty; }
+.hero__actions { display: flex; gap: .75rem; flex-wrap: wrap; }
+.hero__now { position: absolute; right: 1rem; bottom: 1rem; z-index: 2; padding: .4rem .7rem; color: var(--bone); background: var(--cinema-black); font-size: .875rem; }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .hero__media { grid-column: 1; grid-row: 1; aspect-ratio: 16 / 9; }
+  .hero__content { grid-column: 1; grid-row: 2; padding: 1.5rem var(--gutter) 2.25rem; }
+  .hero__title { font-size: clamp(2rem, 7.8vw, 3.5rem); }
+}
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  .hero__media { animation: hero-enter .6s ease-out both; }
+  @keyframes hero-enter { from { opacity: .65; } to { opacity: 1; } }
+}
+
+/* Featured commission */
+.commission {
+  display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--sp-5); align-items: center;
+  width: min(var(--wrap), 100% - 2 * var(--gutter)); margin: var(--sp-8) auto;
+}
+.commission__text:only-child { grid-column: 1 / -1; }
+.commission__media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--radius-sm); }
+.commission__media img { width: 100%; height: 100%; object-fit: cover; }
+.commission__jali {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: repeating-linear-gradient(0deg, color-mix(in srgb, var(--film-accent, #C9A24A) 30%, transparent) 0 1px, transparent 1px 22px),
+                    repeating-linear-gradient(90deg, color-mix(in srgb, var(--film-accent, #C9A24A) 30%, transparent) 0 1px, transparent 1px 22px);
+  mix-blend-mode: overlay; opacity: 0.35;
+}
+.commission__title { font-family: var(--font-native); font-size: clamp(2.5rem, 6vw, 4.5rem);
+  color: var(--rajput-gold); line-height: 1.25; margin-top: 0.5rem; }
+.commission__roman { font-family: var(--font-display); font-size: var(--fs-h3); color: var(--bone); margin-top: 0.25rem; }
+.commission__line { color: var(--bone-dim); margin-top: var(--sp-2); max-width: 40ch; }
+.commission .subtitle-quote { text-align: left; margin: var(--sp-2) 0; }
+.commission__credits { font-size: var(--fs-label); letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--bone-faint); margin-bottom: var(--sp-3); }
+
+.statement__actions { width: min(var(--wrap), 100% - 2 * var(--gutter)); margin: var(--sp-2) auto 0; }
+.statement__track { padding-right: 1.5rem; }
+body[data-motion="full"] .statement__track { animation: marquee 32s linear infinite; }
+.statement:hover .statement__track, .statement:focus-within .statement__track { animation-play-state: paused; }
+body[data-motion="reduce"] .statement__track {
+  animation: none; width: min(var(--wrap), 100% - 2 * var(--gutter)); margin-inline: auto;
+  padding: 0; white-space: normal;
+}
+body[data-motion="reduce"] .statement__track > :not(:first-child) { display: none; }
+
+/* Day / night split */
+.daynight {
+  position: relative; display: flex; min-height: 62vh;
+  margin: var(--sp-6) 0;
+}
+.daynight__half {
+  flex: 1 1 0; min-width: 0; padding: var(--sp-6) var(--gutter);
+  display: flex; flex-direction: column; justify-content: center; gap: var(--sp-2);
+  text-align: center; position: relative; overflow: hidden;
+}
+.daynight__half--night { box-shadow: inset 1px 0 0 color-mix(in srgb, var(--rajput-gold) 40%, transparent); }
+.daynight__half--day { background: var(--marble-ivory); color: #2A2520; }
+.daynight__half--night { background: var(--sea-navy); color: var(--bone); }
+.daynight__jali { position: absolute; inset: 0; opacity: 0.12;
+  background-image: repeating-linear-gradient(45deg, var(--terracotta) 0 1px, transparent 1px 16px),
+                    repeating-linear-gradient(-45deg, var(--terracotta) 0 1px, transparent 1px 16px); }
+.daynight__deco { position: absolute; inset: 0; opacity: 0.16;
+  background-image: repeating-linear-gradient(90deg, var(--taxi-yellow) 0 1px, transparent 1px 40px); }
+.daynight__kicker { font-family: var(--font-native); font-size: 1.45rem; position: relative; }
+.daynight__half--day .daynight__kicker { color: var(--terracotta); }
+.daynight__half--night .daynight__kicker { color: var(--taxi-yellow); }
+.daynight__line { font-family: var(--font-display); font-size: var(--fs-h2); position: relative; }
+/* Seam CTA — ghost style, anchored in the clear strip below the headlines.
+   A subtle dark glass backdrop keeps the light label legible where the button
+   straddles the pale Jaipur half, without turning it into a solid pill. */
+.daynight__link {
+  position: absolute; left: 50%; bottom: calc(clamp(1.5rem, 5vh, 3rem) - .375rem);
+  translate: -50% 0; z-index: 3;
+  width: fit-content; height: fit-content;
+  background: color-mix(in srgb, var(--cinema-black) 50%, transparent);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+.film-reel { padding-bottom: var(--sp-6); }
+.film-reel-runway.is-scroll-linked { overflow: clip; }
+.film-reel-runway.is-scroll-linked::after {
+  content: ""; display: block; height: var(--reel-travel);
+}
+.film-reel-runway.is-scroll-linked > .film-reel {
+  position: sticky;
+  top: max(var(--nav-h), calc((100svh - var(--reel-height)) / 2));
+}
+.film-reel__head { align-items: center; }
+.film-reel__actions, .film-reel__controls:not([hidden]) { display: flex; align-items: center; gap: .5rem; }
+.film-reel__actions { gap: 1rem; }
+.film-reel__controls button {
+  width: 44px; height: 44px; border: 1px solid var(--bone-faint);
+  border-radius: 50%; color: var(--bone); font-size: 1.1rem;
+}
+.film-reel__controls button:not(:disabled):hover { color: var(--tungsten-amber); }
+.film-reel__controls button:disabled { opacity: .4; }
+.film-reel__viewport {
+  width: min(var(--wrap), 100% - 2 * var(--gutter)); margin-inline: auto;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: .25rem; scrollbar-width: thin;
+}
+.film-reel__viewport.is-scroll-linked { overflow: clip; scroll-snap-type: none; }
+.film-reel__track {
+  position: relative;
+  display: grid; grid-auto-flow: column; grid-auto-columns: max(18rem, 31%);
+  gap: var(--sp-3); padding: .25rem .25rem var(--sp-3);
+}
+.film-reel__viewport.is-scroll-linked .film-reel__track { will-change: transform; }
+.film-reel__viewport.is-scrolling .film-card__frame { box-shadow: none; transition: none; }
+.film-reel__viewport.is-scrolling .film-card__img { transform: none; filter: none; transition: none; }
+.film-reel__viewport.is-scrolling .film-card__frame::after { box-shadow: none; transition: none; }
+.film-reel__track > .film-card { scroll-snap-align: start; }
+.film-reel__preview {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  pointer-events: none; opacity: 0;
+}
+.film-reel__preview.is-playing { opacity: 1; }
+@media (max-width: 760px) {
+  .film-reel__track { grid-auto-columns: min(82%, 23rem); }
+  .film-reel__head { gap: var(--sp-2); }
+}
+@media (hover: none) and (pointer: coarse) {
+  .film-reel__controls:not([hidden]) { display: none; }
+}
+
+/* Contact CTA */
+.cta {
+  text-align: center; padding: var(--sp-8) var(--gutter); position: relative; overflow: hidden;
+  background: var(--sea-navy);
+}
+.cta__necklace {
+  position: absolute; left: 0; right: 0; bottom: 18%; height: 2px;
+  background: linear-gradient(to right, transparent, var(--taxi-yellow), transparent); opacity: 0.6;
+}
+.cta__title { font-size: var(--fs-h1); color: var(--bone); max-width: 16ch; margin: 0 auto var(--sp-2); text-wrap: balance; }
+.cta__sub { color: var(--bone-dim); margin-bottom: var(--sp-4); }
+
+@media (max-width: 860px) {
+  .commission { grid-template-columns: 1fr; gap: var(--sp-3); }
+  /* Stack the two halves on phones/tablets (flex, not grid). */
+  .daynight { flex-direction: column; min-height: 0; }
+  .daynight__half { flex: 0 0 auto; min-height: 46vh; }
+  .daynight__link { position: static; translate: none; margin: calc(var(--sp-3) + .375rem) var(--gutter) var(--sp-3); align-self: start; }
+}
+
+/* ---- Phase 3: hero WebGL, jali mask, split lines, necklace ------- */
+.jali-gl { position: absolute; inset: 0; width: 100%; height: 100%;
+  mix-blend-mode: screen; pointer-events: none; z-index: 1; opacity: 0.9; }
+
+/* Floating 3D light field (bokeh dust) over the hero */
+.hero__media .light-field-gl { position: absolute; inset: 0; width: 100%; height: 100%;
+  mix-blend-mode: screen; pointer-events: none; z-index: 1; opacity: 1; }
+
+.hero__title .split-line { overflow: hidden; padding-bottom: 0.08em; }
+
+.jali-mask {
+  position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 8), 1fr);
+  grid-template-rows: repeat(var(--rows, 6), 1fr);
+}
+.jali-mask__cell {
+  background: var(--cinema-black);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rajput-gold) 22%, transparent);
+}
+
+.necklace-bulbs {
+  position: absolute; left: 8%; right: 8%; bottom: 18%; height: 2px;
+  display: flex; align-items: center; justify-content: space-between; z-index: 1; pointer-events: none;
+}
+.necklace-bulbs i {
+  width: 5px; height: 5px; border-radius: 50%; background: var(--taxi-yellow);
+  box-shadow: 0 0 8px 1px color-mix(in srgb, var(--taxi-yellow) 70%, transparent);
+}
+
+/* The cinema lens renders over the commission poster and leaves the film link independent. */
+.commission__lens {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 36% 40%, #263138, #13181a 50%, #0b0a09 84%);
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{% block title %}Studio{% endblock %} · Akshay Jargad</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body class="admin">
+  <header class="admin-top">
+    <a class="admin-brand" href="{{ url_for('admin_dashboard') }}">
+      Akshay Jargad <span>Studio</span>
+    </a>
+    {% if session.admin %}
+    <nav class="admin-nav">
+      <a href="{{ url_for('index') }}" target="_blank" rel="noopener">View site ↗</a>
+      <a href="{{ url_for('admin_logout') }}">Log out</a>
+    </nav>
+    {% endif %}
+  </header>
+
+  <main class="admin-main">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="flash flash--{{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+    {% block body %}{% endblock %}
+  </main>
+</body>
+</html>

@@ -1,0 +1,51 @@
+{
+  "_comment": "Festivals follow the lunar calendar; dates change yearly. Every 'ranges' entry is TODO: verify before each year. Only sankranti has a provisional range. See tools/README notes.",
+  "sankranti": {
+    "name": "Makar Sankranti",
+    "native": "मकर संक्रांति",
+    "verified": false,
+    "ranges": [["2027-01-13", "2027-01-15"]],
+    "colors": ["#6FB7E0", "#F2C230", "#E4467F", "#3E7B3A"],
+    "line": "Every January, the sky over Jaipur turns into a canvas."
+  },
+  "holi": {
+    "name": "Holi",
+    "native": "होली",
+    "verified": false,
+    "ranges": [],
+    "colors": ["#E4467F", "#F2A007", "#3E7B3A", "#1E4E8C"],
+    "line": "Where I first learned what colour can do to a crowd."
+  },
+  "gangaur": {
+    "name": "Gangaur",
+    "native": "गणगौर",
+    "verified": false,
+    "ranges": [],
+    "colors": ["#F2A007", "#B3261E", "#C9A24A"],
+    "line": "A city that dresses up for its goddess."
+  },
+  "teej": {
+    "name": "Teej",
+    "native": "तीज",
+    "verified": false,
+    "ranges": [],
+    "colors": ["#3E7B3A", "#C8704F"],
+    "line": "Monsoon, swings, and green — the season that links Jaipur to Mumbai."
+  },
+  "ganesh": {
+    "name": "Ganesh Chaturthi",
+    "native": "गणेश चतुर्थी",
+    "verified": false,
+    "ranges": [],
+    "colors": ["#E0661F", "#F2C230"],
+    "line": "The city on its feet for ten days."
+  },
+  "diwali": {
+    "name": "Diwali",
+    "native": "दीपावली",
+    "verified": false,
+    "ranges": [],
+    "colors": ["#E8A33A", "#0F1B2D"],
+    "line": "The whole old city glowing. My first lesson in lighting."
+  }
+}

@@ -1,0 +1,145 @@
+{% extends 'base.html' %}
+{% block page_id %}home{% endblock %}
+{% block namespace %}home{% endblock %}
+{% block body_class %}page-home{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/home.css') }}">{% endblock %}
+
+{% block content %}
+<section class="hero" data-hero{% if hero %} style="--hero-accent: {{ hero.palette.accent }};"{% endif %}>
+  {% if hero %}
+  <figure class="hero__media" data-hero-media>
+    <img class="hero__poster" src="{{ media(hero.thumbnail) }}"
+         alt="{{ (hero.still_alt or {}).get(hero.thumbnail, 'Still from ' ~ hero.title) }}" fetchpriority="high">
+    <figcaption class="hero__now">{{ hero.title }}{% if hero.runtime %} · {{ hero.runtime }}{% endif %}</figcaption>
+  </figure>
+  {% endif %}
+
+  <div class="hero__content">
+    <p class="hero__corner">
+      <span>Jaipur &rarr; Mumbai</span>
+      <span class="hero__corner-native" lang="hi">जयपुर &rarr; मुंबई</span>
+    </p>
+    <h1 class="hero__title">{{ site.headline }}</h1>
+    {% if site.hero_sub %}<p class="hero__sub">{{ site.hero_sub }}</p>{% endif %}
+    <div class="hero__actions">
+      <a class="btn btn--solid" href="{{ url_for('work') }}">See the work</a>
+      {% if hero %}
+      <a class="btn btn--ghost" href="{{ url_for('film', slug=hero.slug) }}">
+        Watch {{ hero.title }}{% if hero.runtime %} · {{ hero.runtime }}{% endif %}
+      </a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED COMMISSION -->
+{% if commission %}
+<section class="commission"
+         style="--film-accent: {{ commission.palette.accent }}; --film-secondary: {{ commission.palette.secondary }};">
+  <div class="commission__media" data-poster-source="commission" data-cinema-lens>
+    {% if commission.thumbnail %}
+    <img src="{{ media(commission.thumbnail) }}"
+         alt="{{ (commission.still_alt or {}).get(commission.thumbnail, 'Still from ' ~ commission.title) }}" loading="lazy">
+    <button type="button" class="motion-shot__replay" data-lens-replay hidden>Replay lens reveal</button>
+    {% endif %}
+  </div>
+  <div class="commission__text">
+    <p class="eyebrow">Commissioned theatrical teaser</p>
+    {% if commission.title_native %}
+    <h2 class="commission__title" lang="mr">{{ commission.title_native }}</h2>
+    <p class="commission__roman">{{ commission.title }}</p>
+    {% else %}
+    <h2 class="commission__roman">{{ commission.title }}</h2>
+    {% endif %}
+    <p class="commission__line">{% if commission.slug == "devakinandan" %}A teaser for Mahesh Manjrekar. {% endif %}{{ commission.logline }}</p>
+    {% if commission.tagline_native %}<p class="subtitle-quote" lang="mr">{{ commission.tagline_native }}</p>{% endif %}
+    <p class="commission__credits">Director · {{ site.name }} · {{ commission.year }}{% if commission.runtime %} · {{ commission.runtime }}{% endif %}</p>
+    <a class="btn btn--solid" href="{{ url_for('film', slug=commission.slug) }}" data-poster-origin="commission">Watch {{ commission.title }}{% if commission.runtime %} · {{ commission.runtime }}{% endif %}</a>
+  </div>
+</section>
+{% endif %}
+
+{% if brand_film %}
+<section class="commission" aria-labelledby="brand-h">
+  {% if brand_film.thumbnail %}
+  <div class="commission__media" data-poster-source="brand">
+    <img src="{{ media(brand_film.thumbnail) }}"
+         alt="{{ (brand_film.still_alt or {}).get(brand_film.thumbnail, '') }}" loading="lazy">
+  </div>
+  {% endif %}
+  <div class="commission__text">
+    <p class="eyebrow">{% if brand_film.is_spec %}Self-initiated concept{% else %}Brand film{% endif %}</p>
+    <h2 id="brand-h" class="commission__roman">{{ brand_film.title }}</h2>
+    <p class="commission__line">{{ brand_film.logline }}</p>
+    <a class="btn btn--solid" href="{{ url_for('film', slug=brand_film.slug) }}" data-poster-origin="brand">
+      Watch {{ brand_film.title }}{% if brand_film.runtime %} · {{ brand_film.runtime }}{% endif %}
+    </a>
+  </div>
+</section>
+{% endif %}
+
+<section class="statement" aria-label="Behind the work">
+  <p class="visually-hidden">{{ site.statement }}</p>
+  <div class="statement__track" aria-hidden="true">
+    {% for repeat in range(4) %}
+    <span class="statement__item">{{ site.statement }}</span>
+    <span class="statement__sep">✦</span>
+    {% endfor %}
+  </div>
+  <div class="statement__actions">
+    <a class="section-head__link" href="{{ url_for('process', _anchor='compare-h') }}">
+      See how a prompt becomes a frame &rarr;
+    </a>
+  </div>
+</section>
+
+<!-- STORY TEASER -->
+<section class="daynight" aria-labelledby="daynight-h">
+  <h2 id="daynight-h" class="visually-hidden">From Jaipur to Mumbai</h2>
+  <div class="daynight__half daynight__half--day">
+    <span class="daynight__jali" aria-hidden="true"></span>
+    <p class="daynight__kicker" lang="hi">Jaipur</p>
+    <p class="daynight__line">Raised among palaces.</p>
+  </div>
+  <div class="daynight__half daynight__half--night">
+    <span class="daynight__deco" aria-hidden="true"></span>
+    <p class="daynight__kicker">Mumbai</p>
+    <p class="daynight__line">Made in the city of cinema.</p>
+  </div>
+  <a class="daynight__link btn btn--ghost" href="{{ url_for('story') }}">Read the story</a>
+</section>
+
+{% if reel_films %}
+<div class="film-reel-runway" data-reel-runway>
+<section class="film-reel" aria-labelledby="reel-title" data-film-reel>
+  <div class="section-head film-reel__head">
+    <h2 id="reel-title" class="section-head__title">More films</h2>
+    <div class="film-reel__actions">
+      <a class="section-head__link" href="{{ url_for('work') }}">Browse all films</a>
+      <div class="film-reel__controls" data-reel-controls hidden>
+        <button type="button" aria-label="Previous films" aria-controls="home-film-reel" data-reel-step="-1"><span aria-hidden="true">&larr;</span></button>
+        <button type="button" aria-label="Next films" aria-controls="home-film-reel" data-reel-step="1"><span aria-hidden="true">&rarr;</span></button>
+      </div>
+    </div>
+  </div>
+  <div id="home-film-reel" class="film-reel__viewport" data-reel-viewport data-lenis-prevent-touch>
+    <div class="film-reel__track" data-reel-track>
+      {% for film in reel_films %}
+        {% with preview_src = reel_previews[film.slug] %}
+          {% include 'partials/film_card.html' %}
+        {% endwith %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+</div>
+{% endif %}
+
+<!-- CONTACT CTA -->
+<section class="cta" aria-labelledby="cta-h">
+  <span class="cta__necklace" aria-hidden="true" data-necklace></span>
+  <h2 id="cta-h" class="cta__title">{{ site.promise }}</h2>
+  <p class="cta__sub">Share the film, campaign or teaser you’re planning.</p>
+  <a class="btn btn--solid btn--lg" href="{{ url_for('contact') }}">Start a project</a>
+</section>
+{% endblock %}

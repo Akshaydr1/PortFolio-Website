@@ -1,0 +1,46 @@
+{
+  "stations": [
+    {
+      "id": "jaipur",
+      "name": "Jaipur",
+      "native": "जयपुर",
+      "label": "Origin",
+      "detail": "Raised in the Pink City — colour, craft and storytelling as a first language."
+    },
+    {
+      "id": "ruparel",
+      "name": "DG Ruparel College",
+      "native": null,
+      "label": "Mumbai",
+      "detail": "Moved to the city of cinema to study."
+    },
+    {
+      "id": "hundredx",
+      "name": "100xEngineers",
+      "native": null,
+      "label": "2025",
+      "detail": "Six months, five projects — diffusion models, agents and applied generative AI."
+    },
+    {
+      "id": "invideo",
+      "name": "InVideo",
+      "native": null,
+      "label": "Oct 2025",
+      "detail": "AI Content Creator — ads, mockups and short films, concept to final cut."
+    },
+    {
+      "id": "independent",
+      "name": "Independent",
+      "native": null,
+      "label": "Sep 2026",
+      "detail": "AI Filmmaker & Creative Director. Open to brands, agencies and studios."
+    },
+    {
+      "id": "devakinandan",
+      "name": "Devakinandan",
+      "native": "देवकीनंदन",
+      "label": "2026",
+      "detail": "First film for the big screen — a teaser for Mahesh Manjrekar."
+    }
+  ]
+}

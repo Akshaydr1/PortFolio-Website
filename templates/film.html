@@ -1,0 +1,145 @@
+{% extends 'base.html' %}
+{% block page_id %}film{% endblock %}
+{% block namespace %}film{% endblock %}
+{% block body_class %}page-film{% endblock %}
+{% block title %}{{ film.title }}{% if film.title_native %} ({{ film.title_native }}){% endif %} — {{ site.name }}{% endblock %}
+{% block description %}{{ film.logline }} A film by Akshay Jargad.{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/film.css') }}">{% endblock %}
+
+{% block content %}
+<article class="film" data-film
+  style="--page-bg: {{ film.palette.bg }}; --page-accent: {{ film.palette.accent }};
+         --page-text: {{ film.palette.text }}; --page-secondary: {{ film.palette.secondary }};">
+
+  <!-- CLOSE: exit the film, back to the gallery -->
+  <a class="film-close" href="{{ url_for('work', _anchor='all-films') }}" aria-label="Back to all films" title="Back to all films">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </a>
+
+  <!-- TITLE + META -->
+  <section class="film-meta film-meta--lead">
+    <div class="film-meta__head">
+      {% if film.title_native %}
+        <h1 class="film-meta__native" lang="mr">{{ film.title_native }}</h1>
+        <p class="film-meta__roman">{{ film.title }}</p>
+      {% else %}
+        <h1 class="film-meta__title">{{ film.title }}</h1>
+      {% endif %}
+      <p class="subtitle-quote">{{ film.logline }}</p>
+    </div>
+
+    <dl class="film-meta__credits">
+      {% for credit in film.credits or [{"role": "Director", "name": site.name}] %}
+      <div><dt>{{ credit.role }}</dt><dd>{{ credit.name }}</dd></div>
+      {% endfor %}
+      {% if film.runtime %}<div><dt>Runtime</dt><dd>{{ film.runtime }}</dd></div>{% endif %}
+    </dl>
+  </section>
+
+  <!-- PLAYER / POSTER -->
+  {% set can_play = not film.coming_soon and video_exists(film) %}
+  <section class="film-hero">
+    <div class="letterbox">
+      {% if not can_play %}
+      <span class="letterbox__bar letterbox__bar--top"></span>
+      <span class="letterbox__bar letterbox__bar--bottom"></span>
+      {% endif %}
+      <div class="film-hero__frame">
+        {% if can_play %}
+          <video class="film-hero__video" controls playsinline preload="metadata"
+                 aria-label="{{ film.title }}"{% if film.video.poster or film.thumbnail %}
+                 poster="{{ media(film.video.poster or film.thumbnail) }}"{% endif %}>
+            <source src="{{ media(film.video.mp4) }}" type="video/mp4">
+            {% for track in film.video.captions or [] %}
+            <track kind="captions" src="{{ media(track.src) }}" srclang="{{ track.lang }}" label="{{ track.label }}">
+            {% endfor %}
+          </video>
+        {% elif film.thumbnail %}
+          <img class="film-hero__poster" src="{{ media(film.thumbnail) }}"
+               alt="{{ (film.still_alt or {}).get(film.thumbnail, 'Film still from ' ~ film.title) }}">
+          <span class="film-hero__soon">Film coming soon</span>
+        {% else %}
+          <span class="film-hero__placeholder" aria-hidden="true">{{ film.title }}</span>
+          <span class="film-hero__soon">Film coming soon</span>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <section class="film-meta" aria-label="Film details">
+    <dl class="credits-block">
+      <div><dt>Year</dt><dd>{{ film.year }}</dd></div>
+      {% if film.format %}<div><dt>Format</dt><dd>{{ film.format }}</dd></div>{% endif %}
+      {% if film.influence %}<div><dt>Influence</dt><dd>{{ film.influence }}</dd></div>{% endif %}
+      {% if film.tools %}<div class="credits-block--wide"><dt>Tools</dt><dd>{{ film.tools | join(' · ') }}</dd></div>{% endif %}
+    </dl>
+
+    {% if film.is_spec %}
+      <p class="spec-notice"><span class="tag tag--spec">Spec</span> {{ site.spec_note }}</p>
+    {% endif %}
+  </section>
+
+  {% if film.continuity %}
+  <section class="film-continuity" aria-labelledby="continuity-title">
+    <div class="film-continuity__intro">
+      <p class="eyebrow">How it was made</p>
+      <h2 id="continuity-title" tabindex="-1">Keeping Krishna consistent across three camera angles</h2>
+      <p>A single good frame could not carry the reveal. The hairstyle, gold drape and blue skin had to belong to the same character from behind, in profile and head-on. The teaser was refined shot by shot for theatrical projection.</p>
+    </div>
+    <div class="film-continuity__frames">
+      {% for frame in film.continuity %}
+      <figure>
+        <img src="{{ media(frame.src) }}" alt="{{ (film.still_alt or {}).get(frame.src, frame.label ~ ' of ' ~ film.title) }}" loading="lazy">
+        <figcaption>{{ frame.label }}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- STILLS -->
+  {% if film.stills %}
+  <section class="film-stills" aria-label="Stills from {{ film.title }}">
+    {% for still in film.stills %}
+      <figure class="film-stills__item film-stills__item--{{ loop.index }}">
+        <img src="{{ media(still) }}" loading="lazy" decoding="async"
+             alt="{{ (film.still_alt or {}).get(still, 'Film still from ' ~ film.title) }}">
+      </figure>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  <!-- HOW IT WAS MADE -->
+  {% if film.making_of and not film.continuity %}
+  <section class="film-making">
+    <h2 class="film-making__head">How it was made</h2>
+    <p class="film-making__body">{{ film.making_of }}</p>
+  </section>
+  {% endif %}
+
+  {% if next_film %}
+  <!-- NEXT FILM -->
+  <section class="next-film" data-next-film
+    style="--next-bg: {{ next_film.palette.bg }}; --next-accent: {{ next_film.palette.accent }}; --next-secondary: {{ next_film.palette.secondary }};">
+    <p class="next-film__label">Next film</p>
+    <a class="next-film__link" href="{{ url_for('film', slug=next_film.slug) }}">
+      <span class="next-film__frame" data-next-frame aria-hidden="true">
+        {% if next_film.thumbnail %}
+          <img src="{{ media(next_film.thumbnail) }}" alt="">
+        {% else %}
+          <span class="next-film__placeholder">{{ next_film.title }}</span>
+        {% endif %}
+        <svg class="next-film__reel" viewBox="0 0 120 120" data-reel>
+          <circle class="next-film__reel-track" cx="60" cy="60" r="54"/>
+          <circle class="next-film__reel-fill" cx="60" cy="60" r="54" data-reel-fill/>
+        </svg>
+      </span>
+      <span class="next-film__meta">
+        <span class="next-film__title">{{ next_film.title }}</span>
+        <span class="next-film__logline">{{ next_film.logline }}</span>
+      </span>
+    </a>
+  </section>
+  {% endif %}
+</article>
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block page_id %}work{% endblock %}
+{% block namespace %}work{% endblock %}
+{% block body_class %}page-work{% endblock %}
+{% block title %}The Work — {{ site.name }}{% endblock %}
+{% block description %}Films, commissions and brand concepts by Akshay Jargad, AI filmmaker and director.{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/work.css') }}">{% endblock %}
+
+{% block content %}
+{% set alternate_stills = {
+  "after-her": "stills/after-her/07.jpg",
+  "the-box": "stills/the-box/03.jpg",
+  "hope": "stills/hope/03.jpg"
+} %}
+{% set collage = films | selectattr("slug", "in", ["devakinandan", "after-her", "the-box", "hope"])
+                       | selectattr("thumbnail") | list %}
+<section class="work-head" aria-labelledby="work-title">
+  <div class="work-head__intro">
+    <h1 id="work-title" class="work-head__title">The Work</h1>
+    <p class="work-head__sub">Here’s a selection of my work.</p>
+  </div>
+  {% if collage %}
+  {% set lead = collage | random %}
+  {% set lineup = [lead] + (collage | rejectattr("slug", "equalto", lead.slug) | list) %}
+  <div class="film-collage" data-film-collage{% if collage | length > 1 %} data-reel-intro="pending"{% endif %}>
+    <ul class="film-collage__frames" aria-label="Featured films">
+      {% for film in lineup %}
+      {% set still = (film.video.poster or film.thumbnail) if loop.first else alternate_stills.get(film.slug, film.thumbnail) %}
+      <li class="film-collage__item{% if loop.first %} film-collage__item--lead{% endif %}">
+        <a class="film-collage__frame" href="{{ url_for('film', slug=film.slug) }}" data-collage-film>
+          <img src="{{ media(still) }}" alt="{{ (film.still_alt or {}).get(still, 'Still from ' ~ film.title) }}"
+               decoding="async"{% if loop.first %} fetchpriority="high"{% endif %}>
+          <span class="film-collage__caption">
+            {% if loop.first and film.category == "commissioned" %}
+            <span class="film-collage__credit">Commissioned theatrical teaser</span>
+            {% endif %}
+            {% if loop.first and film.title_native %}
+            <span class="film-collage__native" lang="mr">{{ film.title_native }}</span>
+            {% endif %}
+            <span class="film-collage__name{% if loop.first and not film.title_native %} film-collage__name--lead{% endif %}">{{ film.title }}</span>
+            {% if loop.first %}
+            <span class="film-collage__play"><span aria-hidden="true">&#9654;</span>
+              {% if film.category == "commissioned" %}Watch the teaser{% else %}Watch the film{% endif %}
+              {% if film.runtime %}<span class="film-collage__runtime">· {{ film.runtime }}</span>{% endif %}
+            </span>
+            {% endif %}
+          </span>
+        </a>
+        {% if loop.first and collage | length > 1 %}
+        <button class="film-collage__replay" data-replay-motion type="button" hidden>Replay 3D intro</button>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+</section>
+
+<section class="work-grid-wrap" aria-labelledby="all-films">
+  <h2 id="all-films" tabindex="-1" class="work-grid__heading">All films</h2>
+  {% if available_categories %}
+  <div class="filters work-filters" role="group" aria-label="Filter films" data-filters>
+    <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+    {% if "commissioned" in available_categories %}
+    <button class="filter" type="button" data-filter="commissioned" aria-pressed="false">Commissioned</button>
+    {% endif %}
+    {% if "short" in available_categories %}
+    <button class="filter" type="button" data-filter="short" aria-pressed="false">Short Films</button>
+    {% endif %}
+    {% if "brand" in available_categories %}
+    <button class="filter" type="button" data-filter="brand" aria-pressed="false">Brand Films</button>
+    {% endif %}
+  </div>
+  {% endif %}
+  <div class="film-grid film-grid--work" data-grid>
+    {% for film in films %}
+      {% include 'partials/film_card.html' %}
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

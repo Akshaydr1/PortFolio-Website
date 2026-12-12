@@ -1,0 +1,40 @@
+{# Reusable film card. Expects `film`. Used on Home and Work. #}
+<a class="film-card {% if film.coming_soon %}is-soon{% endif %}"
+   href="{{ url_for('film', slug=film.slug) }}"
+   data-film-card
+   data-category="{{ film.category }}"
+   data-cursor="play"
+   style="--card-bg: {{ film.palette.bg }}; --card-accent: {{ film.palette.accent }}; --card-secondary: {{ film.palette.secondary }};">
+  <span class="film-card__frame">
+    {% if film.thumbnail %}
+      <img class="film-card__img" loading="lazy" decoding="async"
+           src="{{ media(film.thumbnail) }}"
+           alt="{{ (film.still_alt or {}).get(film.thumbnail, 'Still from ' ~ film.title ~ (' (' ~ film.title_native ~ ')' if film.title_native else '')) }}">
+    {% else %}
+      <span class="film-card__placeholder" aria-hidden="true">
+        <span class="film-card__placeholder-title">{{ film.title }}</span>
+        {% if film.coming_soon %}<span class="film-card__placeholder-note">Film coming soon</span>{% endif %}
+      </span>
+    {% endif %}
+    {% if preview_src %}
+      <video class="film-reel__preview" data-preview-src="{{ media(preview_src) }}"
+             muted playsinline loop preload="none" aria-hidden="true"></video>
+    {% endif %}
+    {% if film.coming_soon and film.thumbnail %}<span class="tag tag--soon">Coming soon</span>{% endif %}
+    {% if film.is_spec %}<span class="tag tag--spec">Spec</span>{% endif %}
+    {% if film.category == 'commissioned' %}<span class="tag tag--commission">Commissioned</span>{% endif %}
+  </span>
+
+  <span class="film-card__body">
+    <span class="film-card__titles">
+      {% if film.title_native %}
+        <span class="film-card__native" lang="mr">{{ film.title_native }}</span>
+      {% endif %}
+      <span class="film-card__title">{{ film.title }}</span>
+    </span>
+    <span class="film-card__logline">{{ film.logline }}</span>
+    <span class="film-card__credits">
+      Director · Akshay Jargad · {{ film.year }}{% if film.runtime %} · {{ film.runtime }}{% endif %}
+    </span>
+  </span>
+</a>

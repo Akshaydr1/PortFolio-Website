@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Virtual environment (never commit this — it's huge and machine-specific)
+.venv/
+venv/
+env/
+
+# Secrets & local config (NEVER commit these)
+.env
+.env.*
+*.local
+
+# Contact form backup log (may contain people's messages)
+contact_messages.log
+*.log
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,36 @@
+<footer class="footer" data-barba-prevent="self">
+  <div class="footer__inner">
+    <div class="footer__line">
+      <svg class="footer__kite" viewBox="0 0 40 48" aria-hidden="true" focusable="false">
+        <path d="M20 2 L34 18 L20 30 L6 18 Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M20 2 L20 30 M6 18 L34 18" stroke="currentColor" stroke-width="0.8"/>
+        <path d="M20 30 q4 8 -2 14 q-2 -6 2 -14" fill="none" stroke="currentColor" stroke-width="0.8"/>
+      </svg>
+      <p class="footer__made">Made between <span lang="hi">Jaipur</span> and Mumbai.</p>
+      <svg class="footer__skyline" viewBox="0 0 120 40" aria-hidden="true" focusable="false">
+        <path d="M0 40 L0 26 L8 26 L8 18 L16 18 L16 30 L24 30 L24 12 L32 12 L32 30 L42 30 L42 20 L50 20 L50 32 L60 32 L60 8 L66 8 L66 32 L78 32 L78 22 L86 22 L86 30 L96 30 L96 16 L104 16 L104 30 L112 30 L112 24 L120 24 L120 40 Z"
+              fill="none" stroke="currentColor" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <nav class="footer__nav" aria-label="Footer">
+      {% for item in site.nav %}
+        <a href="{{ url_for(item.endpoint) }}">{{ item.label }}</a>
+      {% endfor %}
+    </nav>
+
+    <div class="footer__contact">
+      <a class="footer__email" href="mailto:{{ site.email }}">{{ site.email }}</a>
+      {% for s in site.social %}
+        <a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.label }}</a>
+      {% endfor %}
+    </div>
+
+    <div class="footer__meta">
+      <button class="footer__motion" type="button" data-motion-toggle aria-pressed="false">
+        Reduce motion
+      </button>
+      <span class="footer__copy">&copy; {{ current_year }} {{ site.name }}</span>
+    </div>
+  </div>
+</footer>

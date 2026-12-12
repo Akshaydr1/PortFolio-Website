@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block page_id %}error{% endblock %}
+{% block namespace %}error{% endblock %}
+{% block body_class %}page-404{% endblock %}
+{% block title %}Scene missing — {{ site.name }}{% endblock %}
+{% block description %}This frame didn't make the final cut.{% endblock %}
+
+{% block content %}
+<section class="error404">
+  <div class="letterbox letterbox--open">
+    <span class="letterbox__bar letterbox__bar--top"></span>
+    <span class="letterbox__bar letterbox__bar--bottom"></span>
+    <div class="error404__inner">
+      <h1 class="error404__title">Scene missing.</h1>
+      <p class="error404__line">This frame didn't make the final cut.</p>
+      <a class="btn btn--ghost" href="{{ url_for('index') }}">Back to the top</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

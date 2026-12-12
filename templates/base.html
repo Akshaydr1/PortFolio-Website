@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-page="{% block page_id %}{% endblock %}">
+<head>
+  <script>document.documentElement.classList.add("js");</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ site.name }} — {{ site.role }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ site.meta.description }}{% endblock %}">
+  <meta name="theme-color" content="#0B0A09">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ self.title() }}">
+  <meta property="og:description" content="{{ self.description() }}">
+  <meta property="og:image" content="{{ url_for('static', filename=site.meta.og_image) }}">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="{{ url_for('static', filename='images/favicon-pencil-a.png') }}" type="image/png" sizes="64x64">
+
+  <link rel="preload" as="font" type="font/woff2"
+        href="{{ url_for('static', filename='fonts/bodoni-moda-600.woff2') }}" crossorigin>
+  <link rel="preload" as="font" type="font/woff2"
+        href="{{ url_for('static', filename='fonts/jost-400.woff2') }}" crossorigin>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/typography.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+  {% block page_css %}{% endblock %}
+
+  <script type="importmap">
+  { "imports": { "three": "{{ url_for('static', filename='vendor/three/three.module.min.js') }}" } }
+  </script>
+
+  <script id="festival-data" type="application/json">{{ festivals | tojson }}</script>
+  <script>
+    // Flag the active festival before paint (set by Flask; query override honoured server-side).
+    document.documentElement.dataset.festival = "{{ active_festival or '' }}";
+  </script>
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  {% include 'partials/festival_layer.html' %}
+
+  {% include 'partials/nav.html' %}
+
+  <main id="main" tabindex="-1" data-barba="wrapper">
+    <div data-barba="container" data-barba-namespace="{% block namespace %}page{% endblock %}">
+      {% block content %}{% endblock %}
+      {% include 'partials/footer.html' %}
+    </div>
+  </main>
+
+  <!-- Vendor (self-hosted UMD globals): gsap + plugins, Lenis, Barba -->
+  <script src="{{ url_for('static', filename='vendor/gsap/gsap.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/gsap/ScrollTrigger.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/gsap/Flip.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/gsap/SplitText.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/lenis/lenis.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/barba/barba.umd.js') }}"></script>
+
+  <script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block page_js %}{% endblock %}
+</body>
+</html>

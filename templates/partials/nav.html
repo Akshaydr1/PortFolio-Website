@@ -1,0 +1,26 @@
+<header class="nav" data-nav>
+  <div class="nav__inner">
+    <a class="nav__brand" href="{{ url_for('index') }}" aria-label="{{ site.name }} — home">
+      <span class="nav__brand-name">Akshay Jargad</span>
+    </a>
+
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu"
+            data-nav-toggle>
+      <span class="nav__toggle-label">Menu</span>
+      <span class="nav__toggle-bars" aria-hidden="true"><i></i><i></i></span>
+    </button>
+
+    <nav id="nav-menu" class="nav__menu" aria-label="Primary">
+      <span class="nav__glow" aria-hidden="true" data-nav-glow></span>
+      {% for item in site.nav %}
+        {% set in_section = item.endpoint == 'work' and request.endpoint == 'film' %}
+        <a class="nav__link{% if request.endpoint == item.endpoint or in_section %} is-current{% endif %}"
+           href="{{ url_for(item.endpoint) }}"
+           {% if request.endpoint == item.endpoint %}aria-current="page"{% elif in_section %}aria-current="location"{% endif %}>
+          {{ item.label }}
+        </a>
+      {% endfor %}
+      <a class="nav__link nav__link--mobile-contact" href="mailto:{{ site.email }}">Email</a>
+    </nav>
+  </div>
+</header>

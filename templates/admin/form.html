@@ -1,0 +1,157 @@
+{% extends 'admin/base.html' %}
+{% set f = film or {} %}
+{% set pal = f.get('palette') or {} %}
+{% set ns = namespace(client='') %}
+{% for c in f.get('credits') or [] %}
+  {% if c.role == 'For' %}{% set ns.client = c.name %}{% endif %}
+{% endfor %}
+{% block title %}{{ 'Edit film' if mode == 'edit' else 'Add a new film' }}{% endblock %}
+{% block body %}
+<div class="admin-head">
+  <h1>{{ 'Edit film' if mode == 'edit' else 'Add a new film' }}</h1>
+  <a class="admin-btn admin-btn--sm" href="{{ url_for('admin_dashboard') }}">← Back</a>
+</div>
+
+<form method="post" enctype="multipart/form-data" class="admin-form admin-form--wide">
+
+  <fieldset class="card">
+    <legend>The basics</legend>
+
+    <label class="field">
+      <span class="field__label">Title <em>required</em></span>
+      <input type="text" name="title" value="{{ f.get('title','') }}" required>
+    </label>
+
+    <label class="field">
+      <span class="field__label">Native title <em>optional</em></span>
+      <input type="text" name="title_native" value="{{ f.get('title_native') or '' }}" lang="mr"
+             placeholder="e.g. देवकीनंदन — in Marathi/Hindi, if any">
+    </label>
+
+    <div class="field-row">
+      <label class="field">
+        <span class="field__label">Type</span>
+        <select name="category">
+          {% set cat = f.get('category','short') %}
+          <option value="short" {{ 'selected' if cat == 'short' }}>Short film</option>
+          <option value="commissioned" {{ 'selected' if cat == 'commissioned' }}>Commissioned</option>
+          <option value="brand" {{ 'selected' if cat == 'brand' }}>Brand / spec</option>
+        </select>
+      </label>
+      <label class="field">
+        <span class="field__label">Year</span>
+        <input type="number" name="year" value="{{ f.get('year') or '' }}" min="2000" max="2100" placeholder="2026">
+      </label>
+      <label class="field">
+        <span class="field__label">Runtime</span>
+        <input type="text" name="runtime" value="{{ f.get('runtime','') }}" placeholder="1:08">
+      </label>
+    </div>
+
+    <label class="field">
+      <span class="field__label">Logline</span>
+      <input type="text" name="logline" value="{{ f.get('logline','') }}"
+             placeholder="One line that hooks the viewer.">
+    </label>
+  </fieldset>
+
+  <fieldset class="card">
+    <legend>Media</legend>
+
+    <label class="field">
+      <span class="field__label">Video <em>mp4 — compress before uploading</em></span>
+      <input type="file" name="video" accept="video/mp4,video/quicktime,.mp4,.mov,.webm">
+      {% if f.get('video') and f.video.mp4 %}
+        <span class="field__hint">Current: {{ f.video.mp4 }} — leave empty to keep it.</span>
+      {% endif %}
+    </label>
+
+    <label class="field">
+      <span class="field__label">Thumbnail / poster <em>one image</em></span>
+      <input type="file" name="thumbnail" accept="image/*">
+      {% if f.get('thumbnail') %}
+        <span class="field__hint">Current: {{ f.thumbnail }} — leave empty to keep it.</span>
+      {% endif %}
+    </label>
+
+    <label class="field">
+      <span class="field__label">More stills <em>optional — up to 6</em></span>
+      <input type="file" name="stills" accept="image/*" multiple>
+      {% if f.get('stills') %}
+        <span class="field__hint">{{ f.stills|length }} still(s) saved — uploading new ones replaces them.</span>
+      {% endif %}
+    </label>
+  </fieldset>
+
+  <fieldset class="card">
+    <legend>Details <span class="muted">(all optional)</span></legend>
+
+    <label class="field">
+      <span class="field__label">Tools used</span>
+      <input type="text" name="tools" value="{{ f.get('tools') and f.tools|join(', ') or '' }}"
+             placeholder="Nano Banana, Seedance, Premiere Pro">
+      <span class="field__hint">Separate with commas.</span>
+    </label>
+
+    <div class="field-row">
+      <label class="field">
+        <span class="field__label">Format</span>
+        <input type="text" name="format" value="{{ f.get('format','') }}" placeholder="4K · 2.39:1">
+      </label>
+      <label class="field">
+        <span class="field__label">Influence</span>
+        <input type="text" name="influence" value="{{ f.get('influence') or '' }}" placeholder="Wong Kar-wai">
+      </label>
+      <label class="field">
+        <span class="field__label">Made for (client)</span>
+        <input type="text" name="client" value="{{ ns.client }}" placeholder="Mahesh Manjrekar">
+      </label>
+    </div>
+
+    <label class="field">
+      <span class="field__label">How it was made</span>
+      <textarea name="making_of" rows="4" placeholder="A few sentences on the craft behind it.">{{ f.get('making_of','') }}</textarea>
+    </label>
+
+    <div class="field-row">
+      <label class="field field--color">
+        <span class="field__label">Accent colour</span>
+        <input type="color" name="accent" value="{{ pal.get('accent','#C8862E') }}">
+      </label>
+      <label class="field field--color">
+        <span class="field__label">Background colour</span>
+        <input type="color" name="bg" value="{{ pal.get('bg','#0B0A09') }}">
+      </label>
+    </div>
+  </fieldset>
+
+  <fieldset class="card">
+    <legend>Where it shows</legend>
+    <div class="checks">
+      <label class="check">
+        <input type="checkbox" name="featured" {{ 'checked' if f.get('featured') }}>
+        <span>Show in <strong>Selected films</strong> on the homepage</span>
+      </label>
+      <label class="check">
+        <input type="checkbox" name="hero" {{ 'checked' if f.get('hero') }}>
+        <span>Allow as the big <strong>homepage hero</strong></span>
+      </label>
+      <label class="check">
+        <input type="checkbox" name="is_spec" {{ 'checked' if f.get('is_spec') }}>
+        <span>Mark as <strong>spec work</strong></span>
+      </label>
+      <label class="check">
+        <input type="checkbox" name="coming_soon" {{ 'checked' if f.get('coming_soon') }}>
+        <span>Show a <strong>“coming soon”</strong> badge (auto-on if no video yet)</span>
+      </label>
+    </div>
+  </fieldset>
+
+  <div class="admin-actions">
+    <button class="admin-btn admin-btn--primary" type="submit">
+      {{ 'Save changes' if mode == 'edit' else 'Add film' }}
+    </button>
+    <a class="admin-btn" href="{{ url_for('admin_dashboard') }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

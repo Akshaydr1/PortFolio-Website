@@ -1,0 +1,635 @@
+[
+  {
+    "slug": "devakinandan",
+    "title": "Devakinandan",
+    "title_native": "देवकीनंदन",
+    "category": "commissioned",
+    "is_spec": false,
+    "featured": false,
+    "hero": true,
+    "coming_soon": false,
+    "logline": "A god announces his return.",
+    "tagline": "My coming is inevitable.",
+    "tagline_native": "माझं येणं अपरिहार्य आहे.",
+    "year": 2026,
+    "runtime": "1:18",
+    "format": "4K · 2.39:1",
+    "tools": [
+      "Higgsfield",
+      "Nano Banana 2",
+      "Seedance 2",
+      "Kling 3.0",
+      "Premiere Pro"
+    ],
+    "influence": null,
+    "palette": {
+      "bg": "#12151A",
+      "accent": "#C9A24A",
+      "text": "#ECE5D6",
+      "secondary": "#3E4650"
+    },
+    "video": {
+      "mp4": "https://res.cloudinary.com/m3ptjs8p/video/upload/v1795177331/akshay/videos/devakinandan.mp4",
+      "webm": null,
+      "poster": "stills/devakinandan/06.jpg",
+      "captions": [
+        {
+          "src": "captions/devakinandan.mr.vtt",
+          "lang": "mr",
+          "label": "Marathi"
+        },
+        {
+          "src": "captions/devakinandan.en.vtt",
+          "lang": "en",
+          "label": "English"
+        }
+      ]
+    },
+    "preview": "videos/previews/devakinandan-6s.mp4",
+    "stills": [
+      "stills/devakinandan/06.jpg",
+      "stills/devakinandan/02.jpg",
+      "stills/devakinandan/03.jpg",
+      "stills/devakinandan/08.jpg"
+    ],
+    "thumbnail": "stills/devakinandan/06.jpg",
+    "making_of": "A theatrical-grade teaser refined shot by shot for the big screen. Krishna had to hold together across front, side and back reveals, and every transition had to survive a cinema projector — far harder than generating any single frame.",
+    "credits": [
+      {
+        "role": "Director",
+        "name": "Akshay Jargad"
+      },
+      {
+        "role": "For",
+        "name": "Mahesh Manjrekar"
+      }
+    ],
+    "still_alt": {
+      "stills/devakinandan/02.jpg": "Rain and mist sweep across a dark landscape.",
+      "stills/devakinandan/03.jpg": "Storm clouds part around a bright opening in the sky.",
+      "stills/devakinandan/05.jpg": "Krishna seen from behind, with dark curls and a gold drape over one shoulder.",
+      "stills/devakinandan/06.jpg": "Krishna faces forward in gold jewelry and a gold drape, backlit by storm clouds.",
+      "stills/devakinandan/08.jpg": "Krishna turns in profile against storm clouds, his gold drape visible at his shoulder."
+    },
+    "continuity": [
+      {
+        "src": "stills/devakinandan/05.jpg",
+        "label": "Back view"
+      },
+      {
+        "src": "stills/devakinandan/08.jpg",
+        "label": "Side view"
+      },
+      {
+        "src": "stills/devakinandan/06.jpg",
+        "label": "Front view"
+      }
+    ]
+  },
+  {
+    "slug": "after-her",
+    "title": "After Her",
+    "title_native": null,
+    "category": "short",
+    "is_spec": false,
+    "featured": true,
+    "hero": true,
+    "coming_soon": false,
+    "logline": "He remembers everything about her. Especially the end.",
+    "year": 2026,
+    "runtime": "1:08",
+    "format": "16:9 · 2.39:1 letterbox",
+    "tools": [
+      "Nano Banana",
+      "Seedance",
+      "Premiere Pro"
+    ],
+    "influence": "Wong Kar-wai",
+    "palette": {
+      "bg": "#0B0A09",
+      "accent": "#C8862E",
+      "text": "#EDE6D8",
+      "secondary": "#1F5A5C"
+    },
+    "video": {
+      "mp4": "https://res.cloudinary.com/m3ptjs8p/video/upload/v1795177222/akshay/videos/after-her.mp4",
+      "webm": null,
+      "poster": "stills/after-her/02.jpg",
+      "captions": [
+        {
+          "src": "captions/after-her.en.vtt",
+          "lang": "en",
+          "label": "English"
+        }
+      ]
+    },
+    "preview": "videos/previews/after-her-6s.mp4",
+    "stills": [
+      "stills/after-her/02.jpg",
+      "stills/after-her/05.jpg",
+      "stills/after-her/07.jpg",
+      "stills/after-her/10.jpg"
+    ],
+    "thumbnail": "stills/after-her/02.jpg",
+    "making_of": "A narrated psychological thriller carried by light and restraint — warm tungsten interiors, a single floral dress, and yellow subtitles that reveal the story one line at a time.",
+    "credits": [
+      {
+        "role": "Director",
+        "name": "Akshay Jargad"
+      }
+    ],
+    "still_alt": {
+      "stills/after-her/02.jpg": "A woman in a red floral dress looks at herself in a tiled bathroom mirror.",
+      "stills/after-her/05.jpg": "A man sits at a table beside a warm lamp, framed by a doorway.",
+      "stills/after-her/07.jpg": "A woman in a red floral dress stands between dark blue curtains.",
+      "stills/after-her/10.jpg": "The red After Her title overlays two figures seated on a sofa."
+    }
+  },
+  {
+    "slug": "the-box",
+    "title": "The Box",
+    "title_native": null,
+    "category": "short",
+    "is_spec": false,
+    "featured": true,
+    "hero": true,
+    "coming_soon": false,
+    "logline": "A parcel arrives holding everything he ever wished for.",
+    "year": 2026,
+    "runtime": "1:04",
+    "format": "16:9 · 2.39:1 letterbox",
+    "tools": [
+      "ChatGPT Image",
+      "Seedance",
+      "Premiere Pro"
+    ],
+    "influence": "Wes Anderson",
+    "palette": {
+      "bg": "#14110C",
+      "accent": "#C9622F",
+      "text": "#EFE7D6",
+      "secondary": "#1E6B6E"
+    },
+    "video": {
+      "mp4": "https://res.cloudinary.com/m3ptjs8p/video/upload/v1795177250/akshay/videos/the-box.mp4",
+      "webm": null,
+      "poster": "stills/the-box/01.jpg"
+    },
+    "preview": "videos/previews/the-box-6s.mp4",
+    "stills": [
+      "stills/the-box/01.jpg",
+      "stills/the-box/03.jpg",
+      "stills/the-box/06.jpg",
+      "stills/the-box/08.jpg"
+    ],
+    "thumbnail": "stills/the-box/01.jpg",
+    "making_of": "Built from a Wes Anderson director bible — symmetric framing, pastel palette, dead-centre subject. One master prompt held the colour, lighting and camera rules so every scene in a whole life felt cut from the same film.",
+    "credits": [
+      {
+        "role": "Director",
+        "name": "Akshay Jargad"
+      }
+    ],
+    "still_alt": {
+      "stills/the-box/01.jpg": "A man reclines on a sofa centered between matching lamps in a teal room.",
+      "stills/the-box/03.jpg": "A parcel sits on a doorstep between pink flowers.",
+      "stills/the-box/06.jpg": "A man stands beside an open casket in a warmly lit room.",
+      "stills/the-box/08.jpg": "A speaker stands centered in front of seated students and a green chalkboard."
+    }
+  },
+  {
+    "slug": "little-boy",
+    "title": "Little Boy",
+    "title_native": null,
+    "category": "short",
+    "is_spec": false,
+    "featured": true,
+    "hero": true,
+    "coming_soon": false,
+    "logline": "A quiet morning in Hiroshima, 6 August 1945.",
+    "year": 2026,
+    "runtime": "1:01",
+    "format": "16:9 letterbox",
+    "tools": [
+      "GPT Image 2",
+      "Nano Banana 2",
+      "Seedance 2",
+      "Kling 3.0"
+    ],
+    "influence": null,
+    "palette": {
+      "bg": "#120D08",
+      "accent": "#E0661F",
+      "text": "#ECE0CD",
+      "secondary": "#B8862F"
+    },
+    "video": {
+      "mp4": "https://res.cloudinary.com/m3ptjs8p/video/upload/v1795177197/akshay/videos/little-boy.mp4",
+      "webm": null,
+      "poster": "stills/little-boy/03.jpg"
+    },
+    "preview": "videos/previews/little-boy-6s.mp4",
+    "stills": [
+      "stills/little-boy/03.jpg",
+      "stills/little-boy/06.jpg",
+      "stills/little-boy/07.jpg",
+      "stills/little-boy/08.jpg"
+    ],
+    "thumbnail": "stills/little-boy/03.jpg",
+    "making_of": "A boy reads in a sunlit tatami room until a single white flash takes everything. The title card names the bomb. A multi-model pipeline built the calm so the devastation would land.",
+    "credits": [
+      {
+        "role": "Director",
+        "name": "Akshay Jargad"
+      }
+    ],
+    "still_alt": {
+      "stills/little-boy/03.jpg": "A boy reads in a dim room as sunlight cuts through the window.",
+      "stills/little-boy/06.jpg": "A white flash floods the room, washing out the furniture.",
+      "stills/little-boy/07.jpg": "The ruined room glows orange, with sparks and flames around the window.",
+      "stills/little-boy/08.jpg": "A black end card carries the title Little Boy."
+    }
+  },
+  {
+    "slug": "hope",
+    "title": "HOPE",
+    "title_native": null,
+    "category": "short",
+    "is_spec": false,
+    "featured": true,
+    "hero": false,
+    "coming_soon": false,
+    "logline": "One second of distraction. One reason to hope.",
+    "year": 2026,
+    "runtime": "0:56",
+    "format": "16:9 · 2.39:1 letterbox",
+    "tools": [
+      "Seedance 2.5",
+      "Premiere Pro"
+    ],
+    "influence": null,
+    "palette": {
+      "bg": "#120F0A",
+      "accent": "#E2A94B",
+      "text": "#ECE6DA",
+      "secondary": "#A9A9A4"
+    },
+    "video": {
+      "mp4": "https://res.cloudinary.com/m3ptjs8p/video/upload/v1795177236/akshay/videos/hope.mp4",
+      "webm": null,
+      "poster": "stills/hope/05.jpg"
+    },
+    "preview": "videos/previews/hope-6s.mp4",
+    "stills": [
+      "stills/hope/03.jpg",
+      "stills/hope/04.jpg",
+      "stills/hope/05.jpg",
+      "stills/hope/07.jpg"
+    ],
+    "thumbnail": "stills/hope/05.jpg",
+    "making_of": "A phone, a street, a dog, and the second you look away. Warm golden-hour present cut against desaturated memory, ending on a single word.",
+    "credits": [
+      {
+        "role": "Director",
+        "name": "Akshay Jargad"
+      }
+    ],
+    "still_alt": {
+      "stills/hope/03.jpg": "A woman looks out from the driver's seat of a car.",
+      "stills/hope/04.jpg": "A dog sits outdoors in a black-and-white image.",
+      "stills/hope/05.jpg": "A dog's nose and face fill the foreground in a black-and-white close-up.",
+      "stills/hope/07.jpg": "The title HOPE appears over a road at golden hour."
+    }
+  },
+  {
+    "slug": "monet",
+    "title": "Monet",
+    "title_native": null,
+    "category": "short",
+    "is_spec": false,
+    "featured": false,
+    "hero": false,
+    "coming_soon": true,
+    "logline": "A boy asks a machine to judge his art.",
+    "year": 2026,
+    "runtime": "1:00",
+    "format": "2.33:1",
+    "tools": [
+      "StyleFrame",
+      "Premiere Pro"
+    ],
+    "influence": null,
+    "palette": {
+      "bg": "#EBEAE6",
+      "accent": "#C0632F",
+      "text": "#23201C",
+      "secondary": "#8A8F98"
+    },
+    "video": {
+      "mp4": "videos/monet.mp4",
+      "webm": "videos/monet.webm",
+      "poster": "stills/monet/03.jpg"
+    },
+    "preview": "videos/previews/monet-6s.mp4",
+    "stills": [
+      "stills/monet/01.jpg",
+      "stills/monet/02.jpg",
+      "stills/monet/03.jpg",
+      "stills/monet/04.jpg"
+    ],
+    "thumbnail": "stills/monet/03.jpg",
+    "making_of": "A stylised 3D vignette in a white gallery — every pixel and line of dialogue curated. Proof that intent, not the tool, is what gives AI work a soul.",
+    "credits": [
+      {
+        "role": "Director",
+        "name": "Akshay Jargad"
+      }
+    ]
+  },
+  {
+    "slug": "james-wan-style",
+    "title": "James Wan Study",
+    "title_native": null,
+    "category": "short",
+    "is_spec": false,
+    "featured": false,
+    "hero": false,
+    "coming_soon": false,
+    "logline": "A horror director study.",
+    "year": 2026,
+    "runtime": "1:27",
+    "format": "ProRes master",
+    "tools": [
+      "Director bible",
+      "Premiere Pro"
+    ],
+    "influence": "James Wan",
+    "palette": {
+      "bg": "#0A0D10",
+      "accent": "#4C5C46",
+      "text": "#C8CFC6",
+      "secondary": "#4C5C46"
+    },
+    "video": {
+      "mp4": "https://res.cloudinary.com/m3ptjs8p/video/upload/v1795177269/akshay/videos/james-wan-style.mp4",
+      "webm": null,
+      "poster": "https://res.cloudinary.com/m3ptjs8p/video/upload/so_2/akshay/videos/james-wan-style.jpg"
+    },
+    "preview": null,
+    "stills": [],
+    "thumbnail": "https://res.cloudinary.com/m3ptjs8p/video/upload/so_2/akshay/videos/james-wan-style.jpg",
+    "making_of": "A horror director bible in progress — cold, slow, patient. Footage coming soon.",
+    "credits": [
+      {
+        "role": "Director",
+        "name": "Akshay Jargad"
+      }
+    ]
+  },
+  {
+    "slug": "jewellery-48h",
+    "title": "48-Hour Jewellery Film",
+    "title_native": null,
+    "category": "brand",
+    "is_spec": true,
+    "featured": false,
+    "hero": false,
+    "coming_soon": true,
+    "logline": "A royal Rajasthani world, built alone in 48 hours.",
+    "year": 2025,
+    "runtime": "0:45",
+    "format": "16:9",
+    "tools": [
+      "Nano Banana",
+      "Flux",
+      "Veo 3",
+      "Kling",
+      "Premiere Pro"
+    ],
+    "influence": null,
+    "palette": {
+      "bg": "#140D0A",
+      "accent": "#C9A24A",
+      "text": "#EFE4D2",
+      "secondary": "#C8704F"
+    },
+    "video": {
+      "mp4": "videos/jewellery-48h.mp4",
+      "webm": "videos/jewellery-48h.webm",
+      "poster": null
+    },
+    "preview": null,
+    "stills": [],
+    "thumbnail": null,
+    "making_of": "A full Rajasthani world and its characters, generated from text, with a real necklace and ring integrated so a digital film could sell a physical product — all built solo in two days.",
+    "credits": [
+      {
+        "role": "Director",
+        "name": "Akshay Jargad"
+      }
+    ]
+  },
+  {
+    "slug": "coca-cola-reality",
+    "title": "Reality",
+    "title_native": null,
+    "category": "brand",
+    "is_spec": true,
+    "featured": false,
+    "hero": false,
+    "coming_soon": true,
+    "logline": "The cold bottle, the fizz, the pour — one familiar feeling, rebuilt frame by frame.",
+    "year": 2026,
+    "runtime": "0:40",
+    "format": "16:9",
+    "tools": [
+      "ChatGPT Image 2",
+      "Seedance",
+      "Premiere Pro"
+    ],
+    "influence": null,
+    "palette": {
+      "bg": "#140B0A",
+      "accent": "#C0392B",
+      "text": "#F0E3D8",
+      "secondary": "#8C2B22"
+    },
+    "video": {
+      "mp4": "videos/coca-cola-reality.mp4",
+      "webm": "videos/coca-cola-reality.webm",
+      "poster": null
+    },
+    "preview": null,
+    "stills": [],
+    "thumbnail": null,
+    "making_of": "A spec cola ad where the hard part wasn't any single shot — it was product consistency and human movement holding across the whole film so every frame felt like one production.",
+    "credits": [
+      {
+        "role": "Director",
+        "name": "Akshay Jargad"
+      }
+    ]
+  },
+  {
+    "slug": "luxury-campaign",
+    "title": "Crafting a Luxury Campaign",
+    "title_native": null,
+    "category": "brand",
+    "is_spec": true,
+    "featured": false,
+    "hero": false,
+    "coming_soon": true,
+    "logline": "A deep-red convertible on a coast that never existed.",
+    "year": 2025,
+    "runtime": "0:30",
+    "format": "16:9",
+    "tools": [
+      "Nano Banana",
+      "OpenArt",
+      "Premiere Pro"
+    ],
+    "influence": null,
+    "palette": {
+      "bg": "#130B0A",
+      "accent": "#B33A2E",
+      "text": "#F0E6DB",
+      "secondary": "#2E6E78"
+    },
+    "video": {
+      "mp4": "videos/luxury-campaign.mp4",
+      "webm": "videos/luxury-campaign.webm",
+      "poster": null
+    },
+    "preview": null,
+    "stills": [],
+    "thumbnail": null,
+    "making_of": "No vintage car booked, no coastal road scouted. A minimal luxury world built on contrast and intimacy — classic red against cool sea, cinematic light turning a model into a story.",
+    "credits": [
+      {
+        "role": "Director",
+        "name": "Akshay Jargad"
+      }
+    ]
+  },
+  {
+    "slug": "puma-spec",
+    "title": "FAST-R NITRO Elite 2",
+    "title_native": null,
+    "category": "brand",
+    "is_spec": true,
+    "featured": false,
+    "hero": false,
+    "coming_soon": true,
+    "logline": "Fifteen seconds of pure momentum.",
+    "year": 2025,
+    "runtime": "0:15",
+    "format": "16:9",
+    "tools": [
+      "Seedance 2",
+      "Premiere Pro"
+    ],
+    "influence": null,
+    "palette": {
+      "bg": "#0E0E0F",
+      "accent": "#E63A3A",
+      "text": "#EDEBE4",
+      "secondary": "#F2C230"
+    },
+    "video": {
+      "mp4": "videos/puma-spec.mp4",
+      "webm": "videos/puma-spec.webm",
+      "poster": null
+    },
+    "preview": null,
+    "stills": [],
+    "thumbnail": null,
+    "making_of": "A running-shoe spec built on the athlete, not the product — match cuts, sound design and fast-paced motion generated from a clear cinematic storyboard.",
+    "credits": [
+      {
+        "role": "Director",
+        "name": "Akshay Jargad"
+      }
+    ]
+  },
+  {
+    "slug": "mahindra-vision-s",
+    "title": "Mahindra Vision S",
+    "title_native": null,
+    "category": "brand",
+    "is_spec": true,
+    "featured": false,
+    "hero": false,
+    "coming_soon": true,
+    "logline": "Concept to final cut in two days.",
+    "year": 2025,
+    "runtime": "0:40",
+    "format": "16:9",
+    "tools": [
+      "Nano Banana",
+      "Veo 3",
+      "ComfyUI",
+      "Premiere Pro"
+    ],
+    "influence": null,
+    "palette": {
+      "bg": "#0D1013",
+      "accent": "#7FA4C4",
+      "text": "#E7ECF0",
+      "secondary": "#39506A"
+    },
+    "video": {
+      "mp4": "videos/mahindra-vision-s.mp4",
+      "webm": "videos/mahindra-vision-s.webm",
+      "poster": null
+    },
+    "preview": null,
+    "stills": [],
+    "thumbnail": null,
+    "making_of": "A full automotive concept film one person could build in two days — image backbone, video motion and edit — where weeks of crew and budget used to be the only way.",
+    "credits": [
+      {
+        "role": "Director",
+        "name": "Akshay Jargad"
+      }
+    ]
+  },
+  {
+    "slug": "bmw-retro",
+    "title": "Retro Automotive Study",
+    "title_native": null,
+    "category": "brand",
+    "is_spec": true,
+    "featured": false,
+    "hero": false,
+    "coming_soon": true,
+    "logline": "An icon, reimagined through a retro lens.",
+    "year": 2025,
+    "runtime": "0:15",
+    "format": "16:9",
+    "tools": [
+      "Kling 3.0"
+    ],
+    "influence": null,
+    "palette": {
+      "bg": "#100E0C",
+      "accent": "#C58A3D",
+      "text": "#EDE7DB",
+      "secondary": "#6A5540"
+    },
+    "video": {
+      "mp4": "videos/bmw-retro.mp4",
+      "webm": "videos/bmw-retro.webm",
+      "poster": null
+    },
+    "preview": null,
+    "stills": [],
+    "thumbnail": null,
+    "making_of": "A retro-style automotive spec testing multi-shot continuity — one car, consistent across every cut, in a cinematic 15-second story.",
+    "credits": [
+      {
+        "role": "Director",
+        "name": "Akshay Jargad"
+      }
+    ]
+  }
+]

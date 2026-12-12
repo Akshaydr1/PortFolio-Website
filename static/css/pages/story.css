@@ -1,0 +1,319 @@
+/* ---- Story — "The Line": Jaipur → Mumbai, ridden station by station -- */
+.page-story { background: var(--cinema-black); }
+.story { position: relative; }
+
+/* ---- Opening (Jaipur daylight) ---------------------------------- */
+.story-open { position: relative; z-index: 1; background: var(--marble-ivory); color: #2A2520; }
+.story-open {
+  min-height: min(44rem, 88svh); display: grid; place-content: center; justify-items: center; text-align: center; gap: var(--sp-3);
+  padding: calc(var(--nav-h) + var(--sp-5)) var(--gutter) var(--sp-6);
+}
+.jharokha { width: clamp(11rem, 22vw, 16rem); }
+.jharokha__portrait {
+  aspect-ratio: 3 / 4;
+  border-radius: 48% 48% 7% 7% / 34% 34% 4% 4%;
+  background: linear-gradient(165deg, color-mix(in srgb, var(--terracotta) 55%, #fff), color-mix(in srgb, var(--terracotta) 30%, var(--cinema-black)));
+  position: relative; overflow: hidden; isolation: isolate;
+  box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--rajput-gold) 65%, transparent),
+              0 24px 60px -30px rgba(0,0,0,0.6);
+}
+.jharokha__photo {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transition: opacity .55s ease-in-out;
+}
+.jharokha__photo.is-current { opacity: 1; }
+.jharokha__photo--arcade { transform: scale(1.16); transform-origin: 72% 55%; }
+.jharokha__photo--photo-booth { height: 160%; top: -46%; object-position: 74% center; }
+.jharokha__control { min-height: 44px; padding-inline: .5rem; color: #58473f; font-size: var(--fs-small); }
+.jharokha__control:hover { text-decoration: underline; }
+body[data-motion="reduce"] .jharokha__photo { transition: none; }
+.story-open__byline { color: #58473f; font-size: 1rem; }
+.story-open__eyebrow { font-size: var(--fs-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--terracotta); }
+.story-open__eyebrow [lang] { font-family: var(--font-native); letter-spacing: 0; }
+.story-open__title { font-size: var(--fs-h1); text-wrap: balance; }
+
+/* ---- The journey (day warmth → cinema night) -------------------- */
+.journey {
+  position: relative; z-index: 1; overflow-x: clip;
+  padding: var(--sp-8) 0 var(--sp-7);
+  color: var(--bone);
+  background:
+    linear-gradient(to bottom,
+      #241318 0%,          /* Jaipur: warm, like dusk on sandstone */
+      #1b1a2b 34%,
+      #13223A 64%,         /* Mumbai: sea navy */
+      var(--cinema-black) 100%);
+}
+
+/* The moving highlight shares one position with the filled section of the rail. */
+.journey__rail {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 3px;
+  transform: translateX(-50%);
+  z-index: 2;
+  pointer-events: none;
+}
+.journey__rail-line {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #413125, #9c7b4d, #45382d);
+  opacity: .65;
+}
+.journey__rail-fill {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--journey-progress, 100%);
+  background: linear-gradient(90deg, #8d683c, #e0bb76, #936c41);
+}
+.journey__light {
+  position: absolute;
+  top: var(--journey-progress, 0%);
+  left: 50%;
+  width: 14px;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) perspective(36px) rotateX(12deg) rotateY(-10deg);
+  border-radius: 50%;
+  border: 1px solid #d8a965;
+  background: radial-gradient(circle at 36% 32%, #fff0ca 10%, #e5b569 37%, #624627 76%);
+  box-shadow: 0 0 12px rgb(229 181 105 / 38%), 0 2px 4px rgb(0 0 0 / 50%);
+  opacity: 0;
+}
+.journey[data-rail-motion] .journey__light { opacity: 1; }
+
+/* Stops: alternating film still + text card across the rail */
+.journey__stops { list-style: none; margin: 0; padding: 0; }
+.journey__stop {
+  position: relative; z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 2.5rem 1fr;
+  grid-auto-flow: dense; /* keep the alternating card beside its frame, not below */
+  align-items: center;
+  gap: var(--sp-3);
+  width: min(var(--wrap), 100% - 2 * var(--gutter)); margin-inline: auto;
+  padding-block: clamp(3rem, 9vh, 7rem);
+}
+.journey__node {
+  grid-column: 2; justify-self: center;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--sea-navy); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--rajput-gold) 50%, transparent);
+  position: relative; z-index: 3;
+  transition: background .35s ease, box-shadow .35s ease;
+}
+.journey__stop.is-lit .journey__node {
+  background: #d3a761;
+  box-shadow: inset 0 0 0 2px #805d36, 0 0 8px rgb(211 167 97 / 25%);
+}
+body[data-motion="reduce"] .journey__node { transition: none; }
+
+/* Layers of an editorial print open in place as a station comes into view. */
+.journey__station { grid-column: 1; min-width: 0; }
+.journey__frame {
+  --print-open: 1;
+  --print-angle: 48deg;
+  --print-lean: 9deg;
+  display: block;
+  list-style: none;
+  cursor: pointer;
+  margin: 0;
+  position: relative;
+  aspect-ratio: 16 / 10;
+  perspective: 850px;
+}
+.journey__stop:nth-child(even) .journey__frame { --print-angle: -48deg; --print-lean: -9deg; }
+.journey__print-backing, .journey__print-mat, .journey__print {
+  position: absolute;
+  inset: .55rem;
+  border-radius: .2rem;
+  isolation: isolate;
+}
+.journey__print-backing {
+  background: #8b5c44;
+  border: 1px solid #be9266;
+  transform: translate(9px, calc(7px + 18px * (1 - var(--print-open))));
+  box-shadow: 0 14px 35px rgb(0 0 0 / 38%);
+}
+.journey__print-mat {
+  border: 1px solid #976c4f;
+  background: #28262b;
+  transform: translate(calc(-5px - 22px * (1 - var(--print-open))), 3px) rotate(-2deg);
+}
+.journey__print {
+  display: grid;
+  align-items: end;
+  overflow: hidden;
+  border: 1px solid #977a55;
+  background: radial-gradient(ellipse at 15% 5%, #58372f, #23212a 57%, #101820);
+  transform: rotateY(calc(var(--print-angle) * (1 - var(--print-open))))
+             rotateZ(calc(var(--print-lean) * (1 - var(--print-open))));
+  transform-origin: 82% 50%;
+  box-shadow: 0 8px 26px rgb(0 0 0 / 40%);
+}
+.journey__stop:nth-child(even) .journey__print { transform-origin: 18% 50%; }
+.journey__stop:nth-child(n+4) .journey__print {
+  background: radial-gradient(ellipse at 15% 5%, #384858, #1a2634 57%, #101820);
+}
+.journey__print::before {
+  content: "";
+  position: absolute;
+  inset: .85rem .8rem;
+  border-block: 1px solid rgb(224 187 118 / 42%);
+  pointer-events: none;
+}
+.journey__print-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.journey__print-logo {
+  position: absolute;
+  inset: 50% 10% auto auto;
+  translate: 0 -50%;
+  width: 29%;
+  height: auto;
+  border-radius: .2rem;
+  z-index: -1;
+}
+.journey__print:has(.journey__print-photo)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgb(11 10 9 / 90%), transparent 64%);
+  z-index: -1;
+}
+.journey__print-type {
+  display: grid;
+  justify-items: start;
+  align-content: end;
+  gap: .15rem;
+  padding: 1.25rem clamp(1.25rem, 4vw, 3rem);
+}
+.journey__frame-index {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 6vw, 6rem);
+  line-height: 1;
+  color: #e5bd81;
+}
+.journey__frame-label {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2.1vw, 2rem);
+  line-height: 1.15;
+  color: var(--bone);
+}
+
+.journey__frame::-webkit-details-marker { display: none; }
+.journey__frame:focus-visible {
+  outline: 2px solid #f1c97e;
+  outline-offset: 4px;
+}
+.journey__print-toggle {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .35rem .65rem;
+  min-height: 2rem;
+  color: #f4d7a2;
+  background: #15131a;
+  border: 1px solid rgb(224 187 118 / 52%);
+  border-radius: .15rem;
+  font-size: .875rem;
+}
+.journey__frame:hover .journey__print-toggle { background: #35261f; }
+.journey__print-icon { position: relative; width: .65rem; height: .65rem; }
+.journey__print-icon::before, .journey__print-icon::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  border-top: 1px solid currentColor;
+}
+.journey__print-icon::after { transform: rotate(90deg); transition: transform 220ms ease; }
+.journey__print-close, .journey__station[open] .journey__print-open { display: none; }
+.journey__station[open] .journey__print-close { display: inline; }
+.journey__station[open] .journey__print-icon::after { transform: rotate(0); }
+.journey__station[open] .journey__frame { --print-open: 1 !important; }
+.journey__station-details {
+  margin: .75rem .55rem 0;
+  padding: clamp(.95rem, 2vw, 1.5rem);
+  background: #181921;
+  border: 1px solid rgb(224 187 118 / 35%);
+  border-top: 2px solid #b08349;
+  border-radius: .15rem;
+  transform-origin: center top;
+}
+.journey__station-details h3 { font-size: clamp(1.18rem, 2.1vw, 1.6rem); line-height: 1.2; }
+.journey__station-details p { margin-top: .65rem; color: var(--bone-dim); }
+.journey__detail-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: .4rem;
+  color: #f4d7a2;
+  text-decoration: underline;
+  text-underline-offset: .23em;
+}
+.journey__detail-stills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin-top: 1rem; }
+.journey__detail-stills img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+body[data-motion="full"] .journey__station[open] .journey__station-details {
+  animation: unfold-station .42s cubic-bezier(.2, .72, .2, 1) both;
+}
+body[data-motion="reduce"] .journey__print-icon::after { transition: none; }
+@keyframes unfold-station {
+  from { transform: perspective(650px) rotateX(-42deg) translateY(-4px); opacity: .15; }
+  to { transform: perspective(650px) rotateX(0) translateY(0); opacity: 1; }
+}
+
+/* Text card */
+.journey__card { grid-column: 3; }
+.journey__when { font-size: var(--fs-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--tungsten-amber); }
+.journey__name { font-family: var(--font-display); font-size: var(--fs-h2); line-height: var(--lh-head); margin-top: 0.4rem; display: flex; flex-direction: column; }
+.journey__native { font-family: var(--font-native); color: var(--rajput-gold); font-size: 0.55em; margin-top: 0.15rem; }
+.journey__detail { color: color-mix(in srgb, var(--bone) 78%, transparent); max-width: 42ch; margin-top: var(--sp-2); font-size: var(--fs-lead); }
+
+/* Alternate the sides on every other stop */
+.journey__stop:nth-child(even) .journey__station { grid-column: 3; }
+.journey__stop:nth-child(even) .journey__card { grid-column: 1; text-align: right; }
+.journey__stop:nth-child(even) .journey__name { align-items: flex-end; }
+.journey__stop:nth-child(even) .journey__detail { margin-left: auto; }
+
+/* ---- Last stop / CTA -------------------------------------------- */
+.chapter--now {
+  position: relative; z-index: 1; background: var(--cinema-black); color: var(--bone);
+  text-align: center; display: grid; place-items: center; align-content: center;
+  gap: var(--sp-3); min-height: 80vh;
+  padding-block: var(--sp-8);
+  padding-inline: max(var(--gutter), calc((100% - var(--wrap)) / 2));
+}
+.chapter--now .chapter__num { font-size: var(--fs-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--tungsten-amber); }
+.chapter--now .chapter__title { font-size: var(--fs-h1); text-wrap: balance; }
+.chapter--now .chapter__body { color: color-mix(in srgb, var(--bone) 75%, transparent); font-size: var(--fs-lead); }
+
+/* ---- Mobile: single column, rail on the left ------------------- */
+@media (max-width: 760px) {
+  .journey { padding-top: var(--sp-6); }
+  /* Rail runs through the node column so the line passes through the dots. */
+  .journey__rail { left: calc(var(--gutter) + 0.75rem); }
+  .journey__stop {
+    grid-template-columns: 1.5rem 1fr;
+    align-items: start; gap: var(--sp-3);
+    padding-block: var(--sp-5);
+  }
+  .journey__node { grid-column: 1; justify-self: center; margin-top: 0.4rem; }
+  .journey__station, .journey__stop:nth-child(even) .journey__station { grid-column: 2; }
+  .journey__frame { --print-angle: 36deg; --print-lean: 5deg; }
+  .journey__card { grid-column: 2; margin-top: var(--sp-2); }
+  /* even rows share the same single-column layout on mobile */
+  .journey__stop:nth-child(even) .journey__frame { --print-angle: -36deg; --print-lean: -5deg; }
+  .journey__stop:nth-child(even) .journey__card { grid-column: 2; text-align: left; }
+  .journey__stop:nth-child(even) .journey__name { align-items: flex-start; }
+  .journey__stop:nth-child(even) .journey__detail { margin-left: 0; }
+  .journey__light { width: 12px; }
+}
+
+.story-open__intro { max-width: 44ch; color: #58473f; }

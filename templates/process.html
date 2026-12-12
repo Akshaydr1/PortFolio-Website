@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% block page_id %}process{% endblock %}
+{% block namespace %}process{% endblock %}
+{% block body_class %}page-process{% endblock %}
+{% block title %}Process — {{ site.name }}{% endblock %}
+{% block description %}Director bibles and an AI pipeline: how Akshay Jargad turns generative tools into a specific director's voice.{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/process.css') }}">{% endblock %}
+
+{% set pipeline = [
+  {'n':'01','t':'Story','d':'It starts on the page. Script, logline, the feeling to leave behind.','tools':'Writing',
+   'image':('images/story/whiteboard.webp', 'Akshay sketching a workflow on a whiteboard', 'center 36%')},
+  {'n':'02','t':'Director bible','d':'A detailed style guide that makes the tools behave like one director.','tools':'Prompt engineering',
+   'image':('images/process/the-box-composition.webp', 'A man reclines on a sofa centered between matching lamps in The Box', 'center')},
+  {'n':'03','t':'Frames','d':'Building the look frame by frame, holding character and world consistent.','tools':'Nano Banana · GPT Image · Flux',
+   'image':('images/process/frame-to-movies.webp', 'A film reel and a strip of movie stills beside the words “Frame to Movies”', 'center 43%')},
+  {'n':'04','t':'Motion','d':'Turning frames into cinematic movement, shot to shot.','tools':'Seedance · Kling · Veo · Sora',
+   'video':'videos/process/motion-demo.mp4','poster':'images/process/motion-demo.webp'},
+  {'n':'05','t':'Sound','d':'Voice, music and sound design that give the picture weight.','tools':'ElevenLabs',
+   'image':('images/process/sound-waveforms.webp', 'Colored audio waveforms on a timeline above glowing light trails', '75% 34%')},
+  {'n':'06','t':'Edit','d':'Pacing, grade and the final cut — the human polish.','tools':'Premiere Pro · After Effects',
+   'image':('images/process/edit-cinema.webp', 'Clapperboard wrapped in red film beside the words “Turn concepts into cinema”', 'center'),
+   'show_full_image':true}
+] %}
+{% set bibles = [
+  {'slug':'the-box','name':'The Wes Anderson Bible','state':'Applied','rules':['Symmetric composition. Perpendicular camera.','Dead-centre subject.','One warm hero per frame.'],'mod':'wes'},
+  {'slug':None,'name':'The Tarantino Bible','state':'Applied','rules':['Asymmetry is mandatory.','Film, not digital.','Anamorphic, not spherical.'],'mod':'tarantino'},
+  {'slug':'james-wan-style','name':'The James Wan Bible','state':'In progress','rules':['Cold, slow, patient.','The reveal is everything.'],'mod':'wan'}
+] %}
+
+{% block content %}
+<section class="process-head">
+  <h1 class="process-head__title">AI generates the canvas.<br>The director tells the story.</h1>
+  <p class="process-head__sub">Every film starts the same way it always has — with a decision about what the audience should feel.</p>
+</section>
+
+<section class="pipeline" aria-labelledby="pipeline-h">
+  <h2 id="pipeline-h" class="section-head__title">The pipeline</h2>
+  <ol class="pipeline__list" data-pipeline>
+    {% for step in pipeline %}
+      <li class="pipeline__card" data-step style="--i: {{ loop.index0 }}">
+        <div class="pipeline__copy">
+          <span class="pipeline__num" aria-hidden="true">{{ step.n }}</span>
+          <h3 class="pipeline__step">{{ step.t }}</h3>
+          <p class="pipeline__desc">{{ step.d }}</p>
+          <p class="pipeline__tools">{{ step.tools }}</p>
+        </div>
+        <div class="pipeline__images{% if step.show_full_image %} pipeline__images--contain{% endif %}">
+          {% if step.video %}
+          <video class="pipeline__video" controls playsinline preload="none"
+                 poster="{{ media(step.poster) }}" aria-label="{{ step.t }} preview">
+            <source src="{{ media(step.video) }}" type="video/mp4">
+          </video>
+          {% else %}
+          {% set image, alt, position = step.image %}
+          <img src="{{ media(image) }}" alt="{{ alt }}" style="object-position: {{ position }}" loading="lazy" decoding="async">
+          {% endif %}
+        </div>
+      </li>
+    {% endfor %}
+  </ol>
+</section>
+
+<section class="bibles" aria-labelledby="bibles-h">
+  <h2 id="bibles-h" class="section-head__title">The director bibles</h2>
+  <p class="section-head__note">One style guide per director. The tools follow the rules.</p>
+  <div class="bibles__grid">
+    {% for b in bibles %}
+      <article class="bible bible--{{ b.mod }}">
+        <header class="bible__head">
+          <h3 class="bible__name">{{ b.name }}</h3>
+          <span class="bible__state">{{ b.state }}</span>
+        </header>
+        <ul class="bible__rules">
+          {% for r in b.rules %}<li>{{ r }}</li>{% endfor %}
+        </ul>
+        {% if b.slug and b.slug in (all_films | map(attribute='slug') | list) %}
+          <a class="bible__link" href="{{ url_for('film', slug=b.slug) }}">See the film</a>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="compare" aria-labelledby="compare-h">
+  <h2 id="compare-h" tabindex="-1" class="section-head__title">Prompt &rarr; Frame</h2>
+  <div class="compare__pair">
+    <div class="compare__side compare__side--prompt">
+      <p class="compare__label">The rule</p>
+      <p class="compare__text">Symmetric composition. Perpendicular camera. Dead-centre subject. One warm hero per frame.</p>
+    </div>
+    <div class="compare__side compare__side--frame" data-motion-shot>
+      <img src="{{ url_for('static', filename='stills/the-box/01.jpg') }}"
+           alt="A man reclines on a sofa centered between matching lamps in a teal room" loading="lazy">
+      <div class="compare__guide" aria-hidden="true">
+        <span class="compare__axis compare__axis--horizontal"></span>
+        <span class="compare__axis compare__axis--vertical"></span>
+        <span class="compare__axis compare__axis--left"></span>
+        <span class="compare__axis compare__axis--right"></span>
+        <span class="compare__target"></span>
+      </div>
+      <button type="button" class="motion-shot__replay" data-motion-replay hidden>Replay framing guide</button>
+    </div>
+  </div>
+</section>
+{% endblock %}

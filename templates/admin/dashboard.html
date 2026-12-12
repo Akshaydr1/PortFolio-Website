@@ -1,0 +1,42 @@
+{% extends 'admin/base.html' %}
+{% block title %}Your films{% endblock %}
+{% block body %}
+<div class="admin-head">
+  <h1>Your films <span class="muted">({{ films|length }})</span></h1>
+  <a class="admin-btn admin-btn--primary" href="{{ url_for('admin_new') }}">+ Add a new film</a>
+</div>
+
+<ul class="film-list">
+  {% for film in films %}
+  <li class="film-row">
+    <span class="film-row__thumb">
+      {% if film.thumbnail %}
+        <img src="{{ media(film.thumbnail) }}" alt="" loading="lazy">
+      {% else %}
+        <span class="noimg">No image</span>
+      {% endif %}
+    </span>
+    <span class="film-row__main">
+      <span class="film-row__title">
+        {{ film.title }}{% if film.title_native %} · <span lang="mr">{{ film.title_native }}</span>{% endif %}
+      </span>
+      <span class="film-row__meta">
+        {{ film.category }} · {{ film.year or '—' }}
+        {% if film.coming_soon %}<span class="pill pill--soon">Coming soon</span>{% endif %}
+        {% if film.featured %}<span class="pill">Featured</span>{% endif %}
+        {% if film.hero %}<span class="pill">Hero</span>{% endif %}
+      </span>
+    </span>
+    <span class="film-row__actions">
+      <a class="admin-btn admin-btn--sm" href="{{ url_for('admin_edit', slug=film.slug) }}">Edit</a>
+      <form method="post" action="{{ url_for('admin_delete', slug=film.slug) }}"
+            onsubmit="return confirm('Delete “{{ film.title }}”? This also removes its video and images. This cannot be undone.');">
+        <button class="admin-btn admin-btn--sm admin-btn--danger" type="submit">Delete</button>
+      </form>
+    </span>
+  </li>
+  {% else %}
+  <li class="film-row film-row--empty">No films yet. Click “Add a new film” to start.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

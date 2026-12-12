@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% block page_id %}contact{% endblock %}
+{% block namespace %}contact{% endblock %}
+{% block body_class %}page-contact{% endblock %}
+{% block title %}Contact — {{ site.name }}{% endblock %}
+{% block description %}Contact Akshay Jargad about an ad, brand film or theatrical teaser.{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/contact.css') }}">{% endblock %}
+
+{% block content %}
+<section class="contact">
+  <span class="contact__necklace" aria-hidden="true" data-necklace></span>
+
+  <div class="contact__intro">
+    <h1 class="contact__title">Let’s talk about your next film.</h1>
+    <p class="contact__email-row">
+      <a class="contact__email" href="mailto:{{ site.email }}">{{ site.email }}</a>
+      <button class="contact__copy" type="button" data-copy="{{ site.email }}"
+              aria-label="Copy email address">Copy</button>
+    </p>
+    <p class="contact__where">{{ site.location }}</p>
+  </div>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <p class="flash flash--{{ category }}" role="status">{{ message }}</p>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <form class="contact-form" method="post"
+        action="{{ 'https://api.web3forms.com/submit' if web3forms_key else url_for('contact') }}" data-contact-form>
+    {% if web3forms_key %}<input type="hidden" name="access_key" value="{{ web3forms_key }}">{% endif %}
+    <input type="hidden" name="subject" value="New enquiry from your portfolio">
+    <input type="hidden" name="from_name" value="Akshay Jargad — portfolio">
+    <!-- honeypots: hidden from people, tempting to bots -->
+    <div class="hp" aria-hidden="true">
+      <label>Company URL<input type="text" name="company_url" tabindex="-1" autocomplete="off"></label>
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off">
+    </div>
+
+    <div class="field {% if errors.name %}has-error{% endif %}">
+      <label for="f-name">Name</label>
+      <input id="f-name" name="name" type="text" required
+             value="{{ form.name if form else '' }}"
+             {% if errors.name %}aria-describedby="e-name" aria-invalid="true"{% endif %}>
+      {% if errors.name %}<p class="field__error" id="e-name">{{ errors.name }}</p>{% endif %}
+    </div>
+
+    <div class="field {% if errors.email %}has-error{% endif %}">
+      <label for="f-email">Email</label>
+      <input id="f-email" name="email" type="email" required
+             value="{{ form.email if form else '' }}"
+             {% if errors.email %}aria-describedby="e-email" aria-invalid="true"{% endif %}>
+      {% if errors.email %}<p class="field__error" id="e-email">{{ errors.email }}</p>{% endif %}
+    </div>
+
+    <div class="field">
+      <label for="f-company">Company <span class="field__opt">(optional)</span></label>
+      <input id="f-company" name="company" type="text" value="{{ form.company if form else '' }}">
+    </div>
+
+    <div class="field">
+      <label for="f-type">Project type</label>
+      <select id="f-type" name="project_type">
+        {% for project_type in ['Brand film', 'Ad campaign', 'Theatrical teaser', 'Music video', 'Other'] %}
+        <option value="{{ project_type }}"{% if form.get('project_type') == project_type %} selected{% endif %}>{{ project_type }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="f-budget">Budget range <span class="field__opt">(optional)</span></label>
+      <input id="f-budget" name="budget" type="text" value="{{ form.budget if form else '' }}">
+    </div>
+
+    <div class="field field--wide {% if errors.message %}has-error{% endif %}">
+      <label for="f-message">Message</label>
+      <textarea id="f-message" name="message" rows="5" required minlength="10"
+                {% if errors.message %}aria-describedby="e-message" aria-invalid="true"{% endif %}>{{ form.message if form else '' }}</textarea>
+      {% if errors.message %}<p class="field__error" id="e-message">{{ errors.message }}</p>{% endif %}
+    </div>
+
+    <p class="flash" data-form-status role="status" hidden></p>
+    <button class="btn btn--solid btn--lg" type="submit">Send message</button>
+  </form>
+</section>
+{% endblock %}
