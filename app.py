@@ -127,6 +127,12 @@ def create_app():
         return {"url_for": dated_url_for, "media": media}
 
     # --- routes --------------------------------------------------------
+    @app.route("/healthz")
+    def healthz():
+        # Lightweight liveness check for uptime monitors (keeps the host
+        # awake on free tiers without rendering a full page).
+        return "OK", 200, {"Content-Type": "text/plain; charset=utf-8"}
+
     @app.route("/")
     def index():
         ready = watchable_films()
